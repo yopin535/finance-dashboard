@@ -1,0 +1,1111 @@
+{
+  "metadata": {
+    "dataset_id": "gelombang-1-dummy-v3-2026-12-15",
+    "is_dummy": true,
+    "contains_real_data": false,
+    "contains_credentials": false,
+    "generated_at": "2026-12-14T21:30:00+09:00",
+    "timezone": "Asia/Tokyo",
+    "business_date": "2026-12-14",
+    "base_currency": "IDR",
+    "patokan": "BLUEPRINT-FASE1.md bagian 5, 6, 7, 13; BRIEF-KUKIZA.md; keputusan sinkronisasi Paint di #agents 2026-12-15 00:00 JST (pesan 1582049624611356874); perintah beres-beres pra-build Paint di #agents 2026-12-15 05:59 JST (pesan 1582140094276571267)",
+    "catatan": "Semua angka karangan bulat yang jelas dummy, bukan saldo asli. Inventaris meniru struktur nyata blueprint §13.",
+    "revisi": "v3 — menerapkan empat keputusan Paint 2026-12-15 + beres-beres pra-build (patch/expected seragam, A5 lengkap, representasi kurs); angka kunci dasar tidak berubah dari v2"
+  },
+  "currency_rules": {
+    "usc_per_usd": 100,
+    "usc_conversion": "amount_usd = amount_usc / 100, lalu amount_idr = amount_usd * USDIDR",
+    "raw_cross_currency_sum_allowed": false,
+    "rak_live_dan_uji_demo_dijumlah_bersama": false,
+    "idr_display_decimals": 0,
+    "rounding": "hanya di tampilan; hitungan memakai nilai penuh"
+  },
+  "fx_rates": [
+    {
+      "pair": "USDIDR",
+      "quote_meaning": "1 USD = rate IDR",
+      "simulated_auto": {
+        "rate": 16000,
+        "as_of": "2026-12-14T21:25:00+09:00",
+        "source": "dummy_simulated",
+        "is_dummy": true,
+        "catatan": "Prototipe tanpa panggilan jaringan; kurs otomatis disimulasikan dari data dummy bercap waktu (§13).",
+        "rate_date": "2026-12-14"
+      },
+      "cached_rate": null,
+      "manual_override": null,
+      "effective": {
+        "rate": 16000,
+        "mode": "simulated_auto",
+        "rate_date": "2026-12-14",
+        "as_of": "2026-12-14T21:25:00+09:00",
+        "is_stale": false,
+        "completeness": "complete",
+        "catatan": "Keputusan Paint 2026-12-15: timpa manual selalu menang dan berlabel aktif sejak kapan (peringatan bila aktif >7 hari). Kurs hilang tanpa cache/manual: effective=null dan total IDR tidak lengkap (null, bukan 0). Cache lama boleh dipakai hanya berlabel basi + tanggal kurs. Kurs basi bila tanggal kurs lebih tua dari 4 hari kalender."
+      }
+    }
+  ],
+  "terminals": [
+    {
+      "terminal_id": "term-live-100",
+      "label": "Terminal Live #100 (dummy)",
+      "account_id": "live-100",
+      "connected": true,
+      "algo_trading": true,
+      "last_error": null,
+      "last_data_at": "2026-12-14T21:29:00+09:00",
+      "status": {
+        "code": "connected",
+        "icon": "●",
+        "label": "Terminal tersambung"
+      }
+    },
+    {
+      "terminal_id": "term-live-887",
+      "label": "Terminal Live #887 (dummy)",
+      "account_id": "live-887",
+      "connected": true,
+      "algo_trading": true,
+      "last_error": null,
+      "last_data_at": "2026-12-14T21:28:00+09:00",
+      "status": {
+        "code": "connected",
+        "icon": "●",
+        "label": "Terminal tersambung"
+      }
+    },
+    {
+      "terminal_id": "term-forward-798",
+      "label": "Terminal forward test #798 (dummy)",
+      "account_id": "uji-798",
+      "connected": true,
+      "algo_trading": true,
+      "last_error": null,
+      "last_data_at": "2026-12-14T21:29:30+09:00",
+      "status": {
+        "code": "connected",
+        "icon": "●",
+        "label": "Terminal tersambung"
+      }
+    },
+    {
+      "terminal_id": "term-demo-tf-809",
+      "label": "Terminal demo TF #809 (dummy)",
+      "account_id": "demo-tf-809",
+      "connected": true,
+      "algo_trading": true,
+      "last_error": null,
+      "last_data_at": "2026-12-14T21:27:00+09:00",
+      "status": {
+        "code": "connected",
+        "icon": "●",
+        "label": "Terminal tersambung"
+      }
+    },
+    {
+      "terminal_id": "term-shadow",
+      "label": "Terminal analis shadow (dummy)",
+      "account_id": null,
+      "connected": true,
+      "algo_trading": true,
+      "last_error": null,
+      "last_data_at": "2026-12-14T21:29:45+09:00",
+      "status": {
+        "code": "connected",
+        "icon": "●",
+        "label": "Terminal tersambung"
+      },
+      "catatan": "Analis shadow: tanpa akun uang; account_id eksplisit null, bukan nol menyamar."
+    }
+  ],
+  "accounts": [
+    {
+      "account_id": "live-100",
+      "display_name": "Live #100 (dummy)",
+      "masked_label": "#100",
+      "rak": "live",
+      "currency": "USC",
+      "balance": 120000,
+      "margin": 8000,
+      "terminal_id": "term-live-100",
+      "visible": true,
+      "last_data_at": "2026-12-14T21:29:00+09:00",
+      "status": {
+        "code": "active",
+        "icon": "●",
+        "label": "Akun aktif"
+      }
+    },
+    {
+      "account_id": "live-887",
+      "display_name": "Live #887 (dummy)",
+      "masked_label": "#887",
+      "rak": "live",
+      "currency": "USC",
+      "balance": 80000,
+      "margin": 4000,
+      "terminal_id": "term-live-887",
+      "visible": true,
+      "last_data_at": "2026-12-14T21:28:00+09:00",
+      "status": {
+        "code": "active",
+        "icon": "●",
+        "label": "Akun aktif"
+      }
+    },
+    {
+      "account_id": "uji-798",
+      "display_name": "Forward test #798 (dummy)",
+      "masked_label": "#798",
+      "rak": "uji_demo",
+      "currency": "USD",
+      "balance": 10000,
+      "margin": 300,
+      "terminal_id": "term-forward-798",
+      "visible": true,
+      "last_data_at": "2026-12-14T21:29:30+09:00",
+      "status": {
+        "code": "active",
+        "icon": "●",
+        "label": "Akun aktif (uji)"
+      }
+    },
+    {
+      "account_id": "demo-tf-809",
+      "display_name": "Demo TF #809 (dummy)",
+      "masked_label": "#809",
+      "rak": "uji_demo",
+      "currency": "USD",
+      "balance": 5000,
+      "margin": 200,
+      "terminal_id": "term-demo-tf-809",
+      "visible": true,
+      "last_data_at": "2026-12-14T21:27:00+09:00",
+      "status": {
+        "code": "active",
+        "icon": "●",
+        "label": "Akun aktif (demo)"
+      }
+    }
+  ],
+  "eas": [
+    {
+      "ea_id": "ea-live-100",
+      "name": "TC_Breakout",
+      "magic": 100101,
+      "account_id": "live-100",
+      "terminal_id": "term-live-100",
+      "installed": true,
+      "status": {
+        "code": "running",
+        "icon": "●",
+        "label": "EA berjalan"
+      },
+      "last_heartbeat_at": "2026-12-14T21:29:50+09:00",
+      "last_error": null
+    },
+    {
+      "ea_id": "ea-live-887",
+      "name": "TC_Breakout",
+      "magic": 887101,
+      "account_id": "live-887",
+      "terminal_id": "term-live-887",
+      "installed": true,
+      "status": {
+        "code": "running",
+        "icon": "●",
+        "label": "EA berjalan"
+      },
+      "last_heartbeat_at": "2026-12-14T21:29:40+09:00",
+      "last_error": null
+    },
+    {
+      "ea_id": "ea-798-a",
+      "name": "EA-798-A (dummy)",
+      "magic": 798101,
+      "account_id": "uji-798",
+      "terminal_id": "term-forward-798",
+      "installed": true,
+      "status": {
+        "code": "running",
+        "icon": "●",
+        "label": "EA berjalan"
+      },
+      "last_heartbeat_at": "2026-12-14T21:29:30+09:00",
+      "last_error": null
+    },
+    {
+      "ea_id": "ea-798-b",
+      "name": "EA-798-B (dummy)",
+      "magic": 798102,
+      "account_id": "uji-798",
+      "terminal_id": "term-forward-798",
+      "installed": true,
+      "status": {
+        "code": "running",
+        "icon": "●",
+        "label": "EA berjalan"
+      },
+      "last_heartbeat_at": "2026-12-14T21:29:30+09:00",
+      "last_error": null
+    },
+    {
+      "ea_id": "ea-798-c",
+      "name": "EA-798-C (dummy)",
+      "magic": 798103,
+      "account_id": "uji-798",
+      "terminal_id": "term-forward-798",
+      "installed": true,
+      "status": {
+        "code": "running",
+        "icon": "●",
+        "label": "EA berjalan"
+      },
+      "last_heartbeat_at": "2026-12-14T21:29:30+09:00",
+      "last_error": null
+    },
+    {
+      "ea_id": "ea-798-d",
+      "name": "EA-798-D (dummy)",
+      "magic": 798104,
+      "account_id": "uji-798",
+      "terminal_id": "term-forward-798",
+      "installed": true,
+      "status": {
+        "code": "running",
+        "icon": "●",
+        "label": "EA berjalan"
+      },
+      "last_heartbeat_at": "2026-12-14T21:29:30+09:00",
+      "last_error": null
+    },
+    {
+      "ea_id": "ea-demo-tf-809",
+      "name": "TFSlave",
+      "magic": 809101,
+      "account_id": "demo-tf-809",
+      "terminal_id": "term-demo-tf-809",
+      "installed": true,
+      "status": {
+        "code": "running",
+        "icon": "●",
+        "label": "EA berjalan"
+      },
+      "last_heartbeat_at": "2026-12-14T21:29:20+09:00",
+      "last_error": null
+    },
+    {
+      "ea_id": "shadow-bot-1",
+      "name": "ShadowBot-1 (dummy)",
+      "magic": 900101,
+      "account_id": null,
+      "terminal_id": "term-shadow",
+      "installed": true,
+      "status": {
+        "code": "analyzing",
+        "icon": "●",
+        "label": "Bot analis berjalan"
+      },
+      "last_heartbeat_at": "2026-12-14T21:29:45+09:00",
+      "last_error": null
+    },
+    {
+      "ea_id": "shadow-bot-2",
+      "name": "ShadowBot-2 (dummy)",
+      "magic": 900102,
+      "account_id": null,
+      "terminal_id": "term-shadow",
+      "installed": true,
+      "status": {
+        "code": "analyzing",
+        "icon": "●",
+        "label": "Bot analis berjalan"
+      },
+      "last_heartbeat_at": "2026-12-14T21:29:45+09:00",
+      "last_error": null
+    },
+    {
+      "ea_id": "shadow-bot-3",
+      "name": "ShadowBot-3 (dummy)",
+      "magic": 900103,
+      "account_id": null,
+      "terminal_id": "term-shadow",
+      "installed": true,
+      "status": {
+        "code": "analyzing",
+        "icon": "●",
+        "label": "Bot analis berjalan"
+      },
+      "last_heartbeat_at": "2026-12-14T21:29:45+09:00",
+      "last_error": null
+    },
+    {
+      "ea_id": "shadow-bot-4",
+      "name": "ShadowBot-4 (dummy)",
+      "magic": 900104,
+      "account_id": null,
+      "terminal_id": "term-shadow",
+      "installed": true,
+      "status": {
+        "code": "analyzing",
+        "icon": "●",
+        "label": "Bot analis berjalan"
+      },
+      "last_heartbeat_at": "2026-12-14T21:29:45+09:00",
+      "last_error": null
+    },
+    {
+      "ea_id": "shadow-bot-5",
+      "name": "ShadowBot-5 (dummy)",
+      "magic": 900105,
+      "account_id": null,
+      "terminal_id": "term-shadow",
+      "installed": true,
+      "status": {
+        "code": "analyzing",
+        "icon": "●",
+        "label": "Bot analis berjalan"
+      },
+      "last_heartbeat_at": "2026-12-14T21:29:45+09:00",
+      "last_error": null
+    },
+    {
+      "ea_id": "shadow-bot-6",
+      "name": "ShadowBot-6 (dummy)",
+      "magic": 900106,
+      "account_id": null,
+      "terminal_id": "term-shadow",
+      "installed": true,
+      "status": {
+        "code": "analyzing",
+        "icon": "●",
+        "label": "Bot analis berjalan"
+      },
+      "last_heartbeat_at": "2026-12-14T21:29:45+09:00",
+      "last_error": null
+    }
+  ],
+  "positions": [
+    {
+      "position_id": "pos-live100-1",
+      "ticket_dummy": 100001,
+      "account_id": "live-100",
+      "symbol": "XAUUSD",
+      "side": "buy",
+      "volume_lot": 0.1,
+      "open_price": 2600.0,
+      "current_price": 2605.0,
+      "sl": 2595.0,
+      "tp": 2620.0,
+      "swap": 0,
+      "floating_pl": 5000,
+      "margin_used": 6000,
+      "magic": 100101,
+      "tick_size": 0.01,
+      "tick_value": 100,
+      "tick_value_unit": "USC per lot per tick",
+      "opened_at": "2026-12-14T15:00:00+09:00"
+    },
+    {
+      "position_id": "pos-live100-2",
+      "ticket_dummy": 100002,
+      "account_id": "live-100",
+      "symbol": "EURUSD",
+      "side": "sell",
+      "volume_lot": 0.1,
+      "open_price": 1.1,
+      "current_price": 1.102,
+      "sl": 1.105,
+      "tp": 1.095,
+      "swap": 0,
+      "floating_pl": -2000,
+      "margin_used": 2000,
+      "magic": 100101,
+      "tick_size": 0.0001,
+      "tick_value": 1000,
+      "tick_value_unit": "USC per lot per tick",
+      "opened_at": "2026-12-14T16:00:00+09:00"
+    },
+    {
+      "position_id": "pos-live887-1",
+      "ticket_dummy": 887001,
+      "account_id": "live-887",
+      "symbol": "EURUSD",
+      "side": "buy",
+      "volume_lot": 0.2,
+      "open_price": 1.09,
+      "current_price": 1.088,
+      "sl": null,
+      "tp": 1.1,
+      "swap": 0,
+      "floating_pl": -4000,
+      "margin_used": 4000,
+      "magic": 887101,
+      "tick_size": 0.0001,
+      "tick_value": 1000,
+      "tick_value_unit": "USC per lot per tick",
+      "opened_at": "2026-12-14T14:00:00+09:00",
+      "catatan": "Tanpa SL: risiko terbuka tidak terhitung, berlabel peringatan (§13), bukan risiko nol."
+    },
+    {
+      "position_id": "pos-798-1",
+      "ticket_dummy": 798001,
+      "account_id": "uji-798",
+      "symbol": "EURUSD",
+      "side": "buy",
+      "volume_lot": 0.1,
+      "open_price": 1.1,
+      "current_price": 1.102,
+      "sl": 1.095,
+      "tp": 1.11,
+      "swap": 0,
+      "floating_pl": 20,
+      "margin_used": 200,
+      "magic": 798101,
+      "tick_size": 0.0001,
+      "tick_value": 10,
+      "tick_value_unit": "USD per lot per tick",
+      "opened_at": "2026-12-14T13:00:00+09:00"
+    },
+    {
+      "position_id": "pos-798-2",
+      "ticket_dummy": 798002,
+      "account_id": "uji-798",
+      "symbol": "XAUUSD",
+      "side": "sell",
+      "volume_lot": 0.05,
+      "open_price": 2600.0,
+      "current_price": 2604.0,
+      "sl": 2610.0,
+      "tp": 2580.0,
+      "swap": 0,
+      "floating_pl": -20,
+      "margin_used": 100,
+      "magic": 798102,
+      "tick_size": 0.01,
+      "tick_value": 1,
+      "tick_value_unit": "USD per lot per tick",
+      "opened_at": "2026-12-14T17:00:00+09:00"
+    },
+    {
+      "position_id": "pos-809-1",
+      "ticket_dummy": 809001,
+      "account_id": "demo-tf-809",
+      "symbol": "EURUSD",
+      "side": "sell",
+      "volume_lot": 0.1,
+      "open_price": 1.105,
+      "current_price": 1.108,
+      "sl": 1.11,
+      "tp": 1.095,
+      "swap": 0,
+      "floating_pl": -30,
+      "margin_used": 200,
+      "magic": 809101,
+      "tick_size": 0.0001,
+      "tick_value": 10,
+      "tick_value_unit": "USD per lot per tick",
+      "opened_at": "2026-12-14T18:00:00+09:00"
+    }
+  ],
+  "pending_orders": [
+    {
+      "order_id": "pend-live100-1",
+      "ticket_dummy": 100101,
+      "account_id": "live-100",
+      "symbol": "XAUUSD",
+      "type": "buy_limit",
+      "volume_lot": 0.05,
+      "trigger_price": 2580.0,
+      "current_price": 2605.0,
+      "sl": 2570.0,
+      "tp": 2600.0,
+      "planned_margin": 3000,
+      "status": "pending",
+      "magic": 100101,
+      "created_at": "2026-12-14T20:00:00+09:00",
+      "expires_at": "2026-12-21T21:30:00+09:00",
+      "catatan": "Keputusan Paint 2026-12-15: pending tidak masuk margin terpakai dan tidak mengurangi margin bebas; margin hanya dari posisi terbuka. planned_margin tampil terpisah dan pending tidak masuk equity/P/L."
+    }
+  ],
+  "closed_deals": [
+    {
+      "deal_id": "deal-live100-kemarin",
+      "account_id": "live-100",
+      "symbol": "EURUSD",
+      "side": "buy",
+      "volume_lot": 0.1,
+      "opened_at": "2026-12-13T20:00:00+09:00",
+      "closed_at": "2026-12-13T23:30:00+09:00",
+      "profit": 1100,
+      "swap": -50,
+      "commission": -50,
+      "realized_pl_net": 1000,
+      "magic": 100101,
+      "catatan": "Tutup 13 Des 23:30 JST: bukan P/L hari ini (14 Des Asia/Tokyo)."
+    },
+    {
+      "deal_id": "deal-live100-awal-hari",
+      "account_id": "live-100",
+      "symbol": "EURUSD",
+      "side": "buy",
+      "volume_lot": 0.1,
+      "opened_at": "2026-12-13T23:00:00+09:00",
+      "closed_at": "2026-12-14T00:30:00+09:00",
+      "profit": 600,
+      "swap": -50,
+      "commission": -50,
+      "realized_pl_net": 500,
+      "magic": 100101,
+      "catatan": "Tutup 14 Des 00:30 JST (=13 Des 15:30 UTC): masuk P/L hari ini Asia/Tokyo."
+    },
+    {
+      "deal_id": "deal-live100-1",
+      "account_id": "live-100",
+      "symbol": "XAUUSD",
+      "side": "buy",
+      "volume_lot": 0.1,
+      "opened_at": "2026-12-14T09:00:00+09:00",
+      "closed_at": "2026-12-14T15:00:00+09:00",
+      "profit": 3000,
+      "swap": -100,
+      "commission": -200,
+      "realized_pl_net": 2700,
+      "magic": 100101
+    },
+    {
+      "deal_id": "deal-live100-2",
+      "account_id": "live-100",
+      "symbol": "EURUSD",
+      "side": "sell",
+      "volume_lot": 0.1,
+      "opened_at": "2026-12-14T10:00:00+09:00",
+      "closed_at": "2026-12-14T16:00:00+09:00",
+      "profit": -1000,
+      "swap": 0,
+      "commission": -200,
+      "realized_pl_net": -1200,
+      "magic": 100101
+    },
+    {
+      "deal_id": "deal-live887-1",
+      "account_id": "live-887",
+      "symbol": "EURUSD",
+      "side": "buy",
+      "volume_lot": 0.2,
+      "opened_at": "2026-12-14T08:00:00+09:00",
+      "closed_at": "2026-12-14T12:00:00+09:00",
+      "profit": -500,
+      "swap": 0,
+      "commission": -100,
+      "realized_pl_net": -600,
+      "magic": 887101
+    },
+    {
+      "deal_id": "deal-798-1",
+      "account_id": "uji-798",
+      "symbol": "EURUSD",
+      "side": "buy",
+      "volume_lot": 0.1,
+      "opened_at": "2026-12-14T09:00:00+09:00",
+      "closed_at": "2026-12-14T14:00:00+09:00",
+      "profit": 160,
+      "swap": 0,
+      "commission": -10,
+      "realized_pl_net": 150,
+      "magic": 798103
+    },
+    {
+      "deal_id": "deal-798-2",
+      "account_id": "uji-798",
+      "symbol": "XAUUSD",
+      "side": "sell",
+      "volume_lot": 0.05,
+      "opened_at": "2026-12-14T11:00:00+09:00",
+      "closed_at": "2026-12-14T17:30:00+09:00",
+      "profit": -40,
+      "swap": 0,
+      "commission": -10,
+      "realized_pl_net": -50,
+      "magic": 798104
+    },
+    {
+      "deal_id": "deal-809-1",
+      "account_id": "demo-tf-809",
+      "symbol": "EURUSD",
+      "side": "sell",
+      "volume_lot": 0.1,
+      "opened_at": "2026-12-14T10:00:00+09:00",
+      "closed_at": "2026-12-14T15:30:00+09:00",
+      "profit": -70,
+      "swap": 0,
+      "commission": -10,
+      "realized_pl_net": -80,
+      "magic": 809101
+    }
+  ],
+  "settings_examples": {
+    "scope": "local_device",
+    "berfungsi_penuh": [
+      {
+        "setting_id": "base_currency",
+        "value": "IDR"
+      },
+      {
+        "setting_id": "fx_manual_override_usdidr",
+        "value": null
+      },
+      {
+        "setting_id": "account_visibility",
+        "value": {
+          "live-100": true,
+          "live-887": true,
+          "uji-798": true,
+          "demo-tf-809": true
+        }
+      },
+      {
+        "setting_id": "card_order",
+        "value": [
+          "rak_live",
+          "rak_uji_demo",
+          "kesehatan",
+          "pengaturan"
+        ]
+      },
+      {
+        "setting_id": "theme",
+        "value": "default"
+      },
+      {
+        "setting_id": "refresh_interval_seconds",
+        "value": 60
+      },
+      {
+        "setting_id": "stale_threshold_minutes",
+        "value": 15,
+        "catatan": "Keputusan Paint 2026-12-15: ambang basi data akun bawaan 15 menit, dapat diubah di Pengaturan. Akun basi tetap masuk total berlabel mengandung data basi, subtotal basi tampil terpisah."
+      }
+    ],
+    "tersimpan_belum_beraksi": [
+      {
+        "setting_id": "warning_limits",
+        "value": null
+      },
+      {
+        "setting_id": "report_period",
+        "value": "daily"
+      }
+    ],
+    "rancangan_berlabel_belum_tersambung": [
+      {
+        "setting_id": "ea_risk_per_ea_account",
+        "value": null,
+        "connected": false,
+        "requires_confirmation": true,
+        "change_log_required": true,
+        "executes_money": false
+      },
+      {
+        "setting_id": "ea_daily_limit",
+        "value": null,
+        "connected": false,
+        "requires_confirmation": true,
+        "change_log_required": true,
+        "executes_money": false
+      }
+    ]
+  },
+  "targets_notes": [
+    {
+      "target_id": "target-live-1",
+      "scope_rak": "live",
+      "metric": "equity_idr",
+      "target_value_idr": 40000000,
+      "target_date": "2027-03-31",
+      "note": "Target dummy lokal per perangkat",
+      "storage": "local_device"
+    }
+  ],
+  "investment_placeholder": {
+    "status": "placeholder_empty",
+    "items": [],
+    "total_idr": null,
+    "label": "Investasi — placeholder kosong",
+    "included_in_trading_totals": false
+  },
+  "scenario_modes": [
+    {
+      "id": 1,
+      "name": "Data segar yang berubah saat refresh",
+      "patch": {
+        "generated_at": "2026-12-14T21:31:00+09:00",
+        "positions.pos-live100-1": {
+          "current_price": 2606.0,
+          "floating_pl": 6000
+        },
+        "accounts.live-100.last_data_at": "2026-12-14T21:31:00+09:00"
+      },
+      "expected": {
+        "equity_live_usc": 200000,
+        "equity_live_idr": 32000000,
+        "floating_live_usc": 0,
+        "risiko_live_idr": 2240000,
+        "risiko_live_tidak_terhitung_posisi": 1,
+        "catatan_risiko": "Harga pos-live100-1 naik 2605→2606 menjauhi SL 2595, risiko terhitung Live naik Rp2.080.000→Rp2.240.000."
+      }
+    },
+    {
+      "id": 2,
+      "name": "Data basi",
+      "patch": {
+        "accounts.live-887.last_data_at": "2026-12-14T19:30:00+09:00",
+        "terminals.term-live-887.last_data_at": "2026-12-14T19:30:00+09:00"
+      },
+      "expected": {
+        "stale_threshold_minutes_default": 15,
+        "live_887_age_minutes": 120,
+        "live_887_equity_idr": 12160000,
+        "total_live_idr": 31840000,
+        "total_live_label": "mengandung data basi",
+        "subtotal_segar_idr": 19680000,
+        "subtotal_basi_idr": 12160000
+      }
+    },
+    {
+      "id": 3,
+      "name": "Terminal terputus",
+      "patch": {
+        "terminals.term-live-100": {
+          "connected": false,
+          "last_error": "Koneksi terminal terputus (dummy)",
+          "status": {
+            "code": "disconnected",
+            "icon": "✕",
+            "label": "Terminal terputus"
+          }
+        }
+      },
+      "expected": {
+        "terminal_id": "term-live-100",
+        "status_code": "disconnected",
+        "label_wajib": "✕ Terminal terputus",
+        "last_data_at": "2026-12-14T21:29:00+09:00",
+        "equity_live_idr": 31840000,
+        "catatan": "Angka akun terakhir yang diketahui tetap tampil berlabel jamnya, bukan nol/hilang."
+      }
+    },
+    {
+      "id": 4,
+      "name": "Algo Trading mati",
+      "patch": {
+        "terminals.term-forward-798": {
+          "algo_trading": false
+        }
+      },
+      "expected": {
+        "terminal_id": "term-forward-798",
+        "algo_trading": false,
+        "ea_terdampak": 4,
+        "label_wajib": "Algo Trading mati",
+        "equity_uji_798_usd": 10000,
+        "catatan": "Peringatan ikon+teks di terminal dan keempat EA; angka tidak berubah."
+      }
+    },
+    {
+      "id": 5,
+      "name": "Tidak ada posisi",
+      "patch": {
+        "positions": [],
+        "accounts.*.margin": 0
+      },
+      "expected": {
+        "floating_semua_akun": 0,
+        "equity_live_usc": 200000,
+        "equity_live_idr": 32000000,
+        "equity_uji_demo_usd": 15000,
+        "equity_uji_demo_idr": 240000000,
+        "margin_terpakai": 0,
+        "margin_level_percent": null,
+        "risiko_terhitung_idr": 0,
+        "risiko_tidak_terhitung_posisi": 0
+      }
+    },
+    {
+      "id": 6,
+      "name": "Posisi tanpa SL/TP",
+      "patch": {
+        "positions.pos-live887-1": {
+          "sl": null,
+          "tp": null
+        }
+      },
+      "expected": {
+        "risiko_live_usc": 13000,
+        "risiko_live_idr": 2080000,
+        "risiko_tidak_terhitung_posisi": 1,
+        "label_wajib": "tidak terhitung",
+        "catatan": "Posisi tanpa SL bukan risiko nol."
+      }
+    },
+    {
+      "id": 7,
+      "name": "P/L negatif",
+      "patch": {},
+      "catatan": "Dataset dasar sudah memuat floating Live negatif dan terealisasi demo negatif; mode ini menyorot tampilannya.",
+      "expected": {
+        "floating_live_usc": -1000,
+        "floating_live_idr": -160000,
+        "terealisasi_demo_tf_809_usd": -80,
+        "total_hari_uji_demo_usd": -10,
+        "total_hari_uji_demo_idr": -160000,
+        "total_hari_live_usc": 400,
+        "total_hari_live_idr": 64000,
+        "catatan": "Negatif tampil dengan minus + ikon/teks; terealisasi dan floating dua baris terpisah."
+      }
+    },
+    {
+      "id": 8,
+      "name": "Akun demo disembunyikan lewat setting",
+      "patch": {
+        "accounts.demo-tf-809.visible": false
+      },
+      "catatan": "Setting account_visibility demo-tf-809=false diterapkan ke accounts.demo-tf-809.visible; data akun tidak dihapus.",
+      "expected": {
+        "equity_uji_demo_tampil_usd": 10000,
+        "equity_uji_demo_tampil_idr": 160000000,
+        "equity_live_idr": 31840000,
+        "demo_tf_809_data_dihapus": false,
+        "catatan": "Menampilkan lagi mengembalikan Uji/Demo Rp239.520.000."
+      }
+    },
+    {
+      "id": 9,
+      "name": "Kurs ditimpa manual",
+      "patch": {
+        "fx_rates[0].manual_override": {
+          "rate": 16500,
+          "set_at": "2026-12-14T21:30:00+09:00",
+          "active_since": "2026-12-14T21:30:00+09:00"
+        },
+        "fx_rates[0].effective": {
+          "rate": 16500,
+          "mode": "manual_override",
+          "rate_date": "2026-12-14",
+          "as_of": "2026-12-14T21:30:00+09:00",
+          "active_since": "2026-12-14T21:30:00+09:00",
+          "is_stale": false,
+          "completeness": "complete",
+          "manual_active_warning": false
+        }
+      },
+      "expected": {
+        "equity_live_idr": 32835000,
+        "equity_uji_demo_idr": 247005000,
+        "manual_active_warning": false,
+        "catatan": "Timpa manual selalu menang, berlabel aktif sejak 2026-12-14T21:30:00+09:00; peringatan hanya bila aktif >7 hari."
+      }
+    },
+    {
+      "id": 10,
+      "name": "Setting direset ke bawaan",
+      "patch": {
+        "accounts.*.visible": true,
+        "fx_rates[0].manual_override": null,
+        "fx_rates[0].effective": {
+          "rate": 16000,
+          "mode": "simulated_auto",
+          "rate_date": "2026-12-14",
+          "as_of": "2026-12-14T21:25:00+09:00",
+          "is_stale": false,
+          "completeness": "complete"
+        },
+        "settings_examples.berfungsi_penuh[stale_threshold_minutes].value": 15,
+        "settings_examples.berfungsi_penuh[account_visibility].value": {
+          "live-100": true,
+          "live-887": true,
+          "uji-798": true,
+          "demo-tf-809": true
+        },
+        "settings_examples.berfungsi_penuh[fx_manual_override_usdidr].value": null
+      },
+      "catatan": "Dari mode 8+9: reset visibility, manual_override, kurs efektif, dan ambang basi bawaan 15 menit.",
+      "expected": {
+        "equity_live_idr": 31840000,
+        "equity_uji_demo_idr": 239520000,
+        "fx_effective_rate": 16000,
+        "fx_effective_mode": "simulated_auto",
+        "fx_rate_date": "2026-12-14",
+        "stale_threshold_minutes_default": 15,
+        "manual_override": null,
+        "catatan": "Reset tidak menghapus data akun/posisi/deal."
+      }
+    }
+  ],
+  "additional_fixtures": [
+    {
+      "id": "A1",
+      "name": "Pemisahan rak Live vs Uji/Demo",
+      "patch": {},
+      "expected": {
+        "equity_live_idr": 31840000,
+        "equity_uji_demo_idr": 239520000,
+        "gabungan_antar_rak_ditampilkan": false,
+        "catatan": "Rp271.360.000 gabungan tidak boleh muncul."
+      }
+    },
+    {
+      "id": "A2",
+      "name": "Konversi USC berlabel dua langkah",
+      "patch": {},
+      "expected": {
+        "equity_live_100_usc": 123000,
+        "equity_live_100_usd": 1230,
+        "equity_live_100_idr": 19680000,
+        "label_usc_wajib": true
+      }
+    },
+    {
+      "id": "A3",
+      "name": "Total IDR per rak dari mata uang campuran",
+      "patch": {},
+      "expected": {
+        "equity_live_idr": 31840000,
+        "equity_uji_demo_idr": 239520000
+      }
+    },
+    {
+      "id": "A4",
+      "name": "Floating vs terealisasi terpisah, tanpa hitung ganda",
+      "patch": {},
+      "expected": {
+        "terealisasi_live_usc": 1400,
+        "floating_live_usc": -1000,
+        "total_hari_live_usc": 400,
+        "equity_live_usc": 199000,
+        "catatan": "Terealisasi tidak ditambahkan lagi ke equity (sudah di balance)."
+      }
+    },
+    {
+      "id": "A5",
+      "name": "Akun kosong/nol (sintetis)",
+      "patch": {
+        "synthetic_account": {
+          "account_id": "synthetic-empty",
+          "rak": "live",
+          "currency": "USD",
+          "balance": 0,
+          "margin": 0,
+          "positions": [],
+          "visible": true,
+          "status": {
+            "code": "empty",
+            "icon": "○",
+            "label": "Akun kosong"
+          },
+          "display_name": "Akun kosong sintetis (dummy)",
+          "masked_label": "#kosong",
+          "terminal_id": null,
+          "last_data_at": "2026-12-14T21:30:00+09:00"
+        }
+      },
+      "expected": {
+        "equity": 0,
+        "floating_pl": 0,
+        "margin_level_percent": null,
+        "kontribusi_total_idr": 0,
+        "free_margin": 0,
+        "risiko_terhitung": 0,
+        "risiko_tidak_terhitung_posisi": 0,
+        "label_wajib": "○ Akun kosong"
+      }
+    },
+    {
+      "id": "A6",
+      "name": "Pending tidak masuk equity/P/L/margin terpakai/margin bebas",
+      "expected": {
+        "planned_margin_live100_usc": 3000,
+        "planned_margin_idr": 480000,
+        "margin_live_idr": 1920000,
+        "free_margin_live_idr": 29920000,
+        "equity_live_idr": 31840000
+      },
+      "patch": {}
+    },
+    {
+      "id": "A7",
+      "name": "Deal tutup batas hari Asia/Tokyo",
+      "patch": {},
+      "expected": {
+        "terealisasi_live_100_usc": 2000,
+        "deal_2026_12_14_0030_jst_masuk": true,
+        "deal_2026_12_13_2330_jst_masuk": false
+      }
+    },
+    {
+      "id": "A8",
+      "name": "Kurs hilang / cache lama basi",
+      "subcases": [
+        {
+          "id": "A8a",
+          "name": "Kurs hilang sama sekali (tanpa cache, tanpa manual)",
+          "patch": {
+            "fx_rates[0].simulated_auto": null,
+            "fx_rates[0].cached_rate": null,
+            "fx_rates[0].manual_override": null,
+            "fx_rates[0].effective": null
+          },
+          "expected": {
+            "total_live_idr": null,
+            "total_uji_demo_idr": null,
+            "total_status": "tidak lengkap",
+            "equity_live_usc": 199000,
+            "equity_uji_demo_usd": 14970
+          }
+        },
+        {
+          "id": "A8b",
+          "name": "Hanya cache lama tersedia",
+          "patch": {
+            "fx_rates[0].simulated_auto": null,
+            "fx_rates[0].cached_rate": {
+              "rate": 15800,
+              "rate_date": "2026-12-09",
+              "as_of": "2026-12-09T21:25:00+09:00",
+              "source": "cache_dummy"
+            },
+            "fx_rates[0].manual_override": null,
+            "fx_rates[0].effective": {
+              "rate": 15800,
+              "mode": "cached",
+              "rate_date": "2026-12-09",
+              "as_of": "2026-12-09T21:25:00+09:00",
+              "is_stale": true,
+              "completeness": "stale_labeled"
+            }
+          },
+          "expected": {
+            "fx_age_calendar_days": 5,
+            "fx_stale_threshold_days": 4,
+            "equity_live_idr": 31442000,
+            "equity_uji_demo_idr": 236526000,
+            "label_wajib": "Kurs basi — tanggal kurs 2026-12-09"
+          }
+        }
+      ]
+    }
+  ],
+  "keputusan_paint_2026_12_15": {
+    "sumber": "Paint, #agents, 2026-12-15 00:00 JST, pesan 1582049624611356874",
+    "keputusan": [
+      "Ambang basi data akun bawaan 15 menit (dapat diubah di Pengaturan); akun basi tetap masuk total, total berlabel mengandung data basi (ikon+teks), subtotal basi tampil terpisah.",
+      "Pending tidak masuk margin terpakai dan tidak mengurangi margin bebas; margin hanya dari posisi terbuka; pending tampil terpisah.",
+      "Kurs hilang sama sekali (tanpa cache, tanpa manual): total ditandai tidak lengkap, bukan nol. Cache lama boleh dipakai hanya berlabel basi + tanggal kurs.",
+      "Ambang basi kurs: tanggal kurs lebih tua dari 4 hari kalender. Timpa manual selalu menang, berlabel aktif sejak kapan, peringatan bila aktif lebih dari 7 hari."
+    ],
+    "angka_kunci_dasar_berubah": false
+  },
+  "pertanyaan_terbuka_untuk_paint": [
+    "Definisi swap (dan komisi bila ada) di dalam floating_pl posisi terbuka belum ditetapkan; dataset v3 semua swap posisi = 0 sehingga angka kunci tidak terpengaruh. Perlu keputusan sebelum data asli/build: floating_pl termasuk swap/komisi atau murni selisih harga?"
+  ]
+}
