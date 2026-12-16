@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup Bidara — Arah Fianz v3</title>
+<style>
+/* ===== Token bernama — Spesifikasi Template Fianz (Paint, #briefing 1582397534280880228) =====
+   Satu tempat perubahan; mode gelap/terang struktur identik, hanya nilai token berganti. */
+:root{
+ --font:"Plus Jakarta Sans",Poppins,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+ --primary:#6E39FF; --primary-dark:#6434E8; --primary-light:#8B61FF;
+ --chart-violet:#7B4BFF; --chip-dark-bg:#3D1F8C; --chip-dark-ink:#9E7AFF; --tint:#EDF5FF;
+ --amber:#FDB022; --amber-bar:#E8A933; --neg:#DC3D32; --chart-grey:#BCBCBC; --chart-black:#2D2D2F;
+ --pos:#12B76A; --info:#2E90FA;
+ --space-page:24px; --gap:24px; --gap-card:20px;
+ --sidebar-w:240px; --header-h:92px; --kpi-w:330px; --kpi-h:200px; --rail-w:420px;
+ --card-pad-x:24px; --card-pad-top:32px; --row-h:50px; --row-gap:8px;
+ --r-card:20px; --r-sidebar:24px; --r-nested:12px; --r-btn:12px; --btn-h:48px; --r-nav:8px; --nav-h:40px;
+ --fs-kpi:40px; --fs-hero:36px; --fs-section:24px; --fs-label:15px; --fs-nav:16px;
+ --fs-group:14px; --fs-table:15px; --fs-date:13px; --fs-chip:12px; --fs-btn:14px;
+ --icon:20px; --icon-well:40px;
+}
+/* Mode gelap (bawaan frame) */
+.frame,.phone{
+ --bg:#111112; --surface:#18181A; --surface-2:#161618; --surface-3:#1E1E25;
+ --track:#464648; --ink:#FFFFFF; --mut:#8C8C8C; --line:#26262B;
+ --kpi:var(--primary-dark); --nav-on:var(--primary-dark); --shadow:none;
+ --pos-ink:#32D583; --amber-ink:var(--amber); --neg-ink:#F97066;
+}
+/* Mode terang: token saja yang berganti */
+.frame.light,.phone.light{
+ --bg:#F5F5F5; --surface:#FFFFFF; --surface-2:#FFFFFF; --surface-3:#F8F9FA;
+ --track:#ECECEC; --ink:#16161A; --mut:#8C8C8C; --line:#ECECEC;
+ --kpi:var(--primary-light); --nav-on:var(--primary); --hero-dark:#1C1926;
+ --shadow:0 2px 12px rgba(0,0,0,.04);
+ --pos-ink:#067647; --amber-ink:#B54708; --neg-ink:var(--neg);
+}
+*{box-sizing:border-box}
+body{margin:0;background:#111112;color:#FFFFFF;font:15px/1.5 var(--font)}
+.wrap{max-width:1440px;margin:0 auto;padding:var(--space-page) var(--space-page) 64px}
+h1{font-size:var(--fs-hero);line-height:44px;font-weight:600;margin:0 0 6px}
+h2{font-size:var(--fs-section);font-weight:500;margin:40px 0 4px}
+.sub,.cap{color:#8C8C8C;margin:0 0 10px}.cap{max-width:920px}
+.note{background:var(--surface-3,#1E1E25);background:#1E1E25;border-radius:var(--r-nested);padding:16px 20px;margin:14px 0 8px}
+.frame{background:var(--bg);color:var(--ink);border-radius:var(--r-sidebar);overflow:hidden;
+ box-shadow:var(--shadow);display:flex;min-height:640px;padding:var(--space-page);gap:var(--gap)}
+.side{width:var(--sidebar-w);flex:0 0 var(--sidebar-w);background:var(--surface);color:var(--ink);
+ border-radius:var(--r-sidebar);padding:24px 16px;display:flex;flex-direction:column;gap:2px;box-shadow:var(--shadow)}
+.logo{font-weight:600;font-size:20px;padding:2px 10px 16px}
+.logo small{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.grp{font-size:var(--fs-group);color:var(--mut);font-weight:500;margin:16px 10px 6px}
+.mi{display:flex;align-items:center;gap:10px;min-height:var(--nav-h);padding:8px 10px;
+ border-radius:var(--r-nav);font-size:var(--fs-nav);font-weight:500;color:var(--mut)}
+.mi .bdg{margin-left:auto;background:var(--surface-3);color:var(--mut);border-radius:999px;padding:0 8px;font-size:12px;font-weight:600}
+.mi.on{background:var(--nav-on);color:#fff}
+.mi.on .bdg{background:rgba(255,255,255,.25);color:#fff}
+.sidefoot{margin-top:auto;background:var(--surface-3);border-radius:var(--r-nested);padding:16px;font-size:14px}
+.rakseg{display:flex;background:var(--bg);border-radius:999px;padding:3px;margin:6px 0 10px}
+.rakseg span{flex:1;text-align:center;padding:6px 2px;border-radius:999px;font-weight:600;font-size:12px}
+.rakseg .on{background:var(--primary);color:#fff}.rakseg .off{color:var(--mut)}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--gap-card)}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);
+ border-radius:var(--r-card);min-height:var(--header-h);padding:16px var(--card-pad-x);box-shadow:var(--shadow)}
+.top h3{font-size:var(--fs-section);font-weight:500;margin:0;margin-right:auto}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;
+ font-size:var(--fs-chip);font-weight:500;background:var(--surface-3);color:var(--ink)}
+.chip.ok{color:var(--pos-ink)}.chip.warn{color:var(--amber-ink)}
+.chip.bad{color:var(--neg-ink)}.chip.off{color:var(--mut)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) var(--rail-w);gap:var(--gap)}
+.card{background:var(--surface);border-radius:var(--r-card);padding:var(--card-pad-top) var(--card-pad-x);
+ box-shadow:var(--shadow)}
+.card+.card{margin-top:var(--gap-card)}
+.kick{font-size:var(--fs-label);color:var(--mut);font-weight:500}
+.big{font-size:var(--fs-kpi);font-weight:600;font-variant-numeric:tabular-nums;line-height:1.15}
+.num{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
+.mut{color:var(--mut)}.pos{color:var(--pos-ink);font-weight:600}.neg{color:var(--neg-ink);font-weight:600}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-card)}
+/* KPI utama: violet solid (Live = uang asli); Demo netral bergaris putus-putus */
+.livecard{background:var(--kpi);color:#fff;min-height:var(--kpi-h)}
+.livecard .kick,.livecard .audit{color:rgba(255,255,255,.82)}
+.livecard .chip{background:rgba(255,255,255,.16);color:#fff}
+.democard{background:var(--surface-3);border:2px dashed var(--mut);min-height:var(--kpi-h)}
+.raktag{display:inline-block;font-weight:600;font-size:12px;padding:4px 12px;border-radius:999px}
+.raktag.live{background:#fff;color:var(--primary)}
+.raktag.demo{background:var(--mut);color:#fff}
+.audit{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums;margin-top:4px}
+.bar{height:8px;background:var(--track);border-radius:999px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--chart-violet);border-radius:999px}
+.bar i.warnb{background:var(--amber-bar)}.bar i.badb{background:var(--neg)}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:var(--row-h);
+ padding:6px 12px;margin-bottom:var(--row-gap);background:var(--surface-3);border-radius:var(--r-nested);
+ font-variant-numeric:tabular-nums}
+.kv:last-child{margin-bottom:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--gap-card)}
+.tile{background:var(--surface-3);border-radius:var(--r-nested);padding:16px}
+.tile h4{margin:0 0 2px;font-size:16px;font-weight:500}
+.st{font-size:var(--fs-chip);font-weight:500;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.st.run{background:var(--chip-dark-bg);color:var(--chip-dark-ink)}
+.light .st.run{background:var(--tint);color:var(--primary)}
+.st.pause{background:var(--surface-3);color:var(--mut)}
+.st.warn{background:rgba(253,176,34,.16);color:var(--amber-ink)}
+.st.err{background:rgba(220,61,50,.14);color:var(--neg-ink)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:var(--fs-table);white-space:nowrap}
+th{color:var(--mut);font-size:var(--fs-date);font-weight:500}
+td.r,th.r{text-align:right}.scrollx{overflow-x:auto}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.pill{border:1px solid var(--primary);color:var(--primary);background:transparent;border-radius:999px;
+ padding:6px 14px;font-size:var(--fs-btn);font-weight:500}
+.pill.on{background:var(--primary);color:#fff}
+.empty{text-align:center;padding:64px 24px;color:var(--mut)}
+.empty .ic{font-size:40px;color:var(--primary)}
+.setrow{display:flex;justify-content:space-between;gap:16px;min-height:var(--row-h);padding:10px 12px;
+ margin-bottom:var(--row-gap);background:var(--surface-3);border-radius:var(--r-nested);align-items:center}
+.tag{font-size:var(--fs-chip);font-weight:500;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.tag.fn{background:var(--chip-dark-bg);color:var(--chip-dark-ink)}
+.light .tag.fn{background:var(--tint);color:var(--primary)}
+.tag.sv{background:var(--surface);color:var(--mut)}
+.tag.ds{background:rgba(253,176,34,.16);color:var(--amber-ink)}
+.btn{display:inline-flex;align-items:center;min-height:var(--btn-h);padding:0 20px;border-radius:var(--r-btn);
+ font-size:var(--fs-btn);font-weight:500}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.outline{border:1px solid var(--primary);color:var(--primary)}
+/* HP */
+.phones{display:flex;gap:var(--gap);flex-wrap:wrap}
+.phone{width:390px;max-width:100%;background:var(--bg);color:var(--ink);border-radius:34px;
+ overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.ph-body{padding:16px 16px 20px;flex:1;display:flex;flex-direction:column;gap:var(--gap-card)}
+.ph-body .card+.card{margin-top:0}
+.sticky{position:sticky;top:0;background:var(--surface);color:var(--ink);padding:12px 16px;
+ display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:12px}
+.sticky b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+.bottomnav{display:flex;justify-content:space-around;background:var(--surface);padding:10px 2px 14px;
+ font-size:12px;color:var(--mut);text-align:center}
+.bottomnav b{color:var(--primary)}
+.ph-rak{display:flex;background:var(--surface-3);border-radius:999px;padding:3px}
+.ph-rak span{flex:1;text-align:center;padding:8px 2px;border-radius:999px;font-weight:600;font-size:13px}
+.ph-rak .on{background:var(--primary);color:#fff}.ph-rak .off{color:var(--mut)}
+ul.rules{margin:8px 0 0;padding-left:20px}ul.rules li{margin:4px 0}
+.modal{border:2px solid var(--primary);border-radius:var(--r-card);padding:var(--card-pad-top) var(--card-pad-x);
+ background:var(--surface);max-width:460px}
+.modal .raktag.live{background:var(--primary);color:#fff}
+
+/* Ikon v3: SVG outline inline satu keluarga — stroke 1,75px, ujung membulat,
+   nav/header 20px, chip/status 14px, warna currentColor */
+.ic-svg{width:var(--icon);height:var(--icon);flex:none;vertical-align:-4px}
+.ic-svg.ic-sm{width:14px;height:14px;vertical-align:-2px}
+.ic-svg.ic-lg{width:44px;height:44px}
+.bottomnav .ic-svg{display:block;margin:0 auto 3px}
+.empty .ic{color:var(--primary)}
+@media(max-width:1100px){.cols{grid-template-columns:1fr}.pair{grid-template-columns:1fr}.side{display:none}}
+</style></head><body><div class="wrap">
+
+<h1>Mockup Visual — Arah Fianz <span class="mut">(v3, ikon SVG outline)</span></h1>
+<p class="sub">Bidara (UI/UX) · brief Paint #briefing 1582393753979592796 + spesifikasi template 1582397534280880228 · <b>mockup statis saja, belum build ulang</b> · Ledger Tenang digugurkan</p>
+<div class="note"><b>Patokan angka:</b> dataset dummy v3 — Rak Live <b>Rp31.840.000</b> (199.000 USC), Rak Uji/Demo <b>Rp239.520.000</b> (14.970 USD), kurs simulasi dummy 1 USD = Rp16.000. Kedua rak <b>tidak pernah dijumlah</b>; tidak ada total gabungan di layar mana pun. Struktur menu lengkap sejak awal; modul belum dibangun = placeholder kosong rapi. Rincian posisi/EA di bawah adalah contoh dummy yang jumlahnya dikunci ke total v3.</div>
+<div class="note"><b>Token template (v3):</b> semua nilai warna/jarak/radius/tipografi adalah token bernama di satu blok <code>:root</code> + token mode gelap/terang; struktur kedua mode identik. Gelap: bg <code>#111112</code>, surface <code>#18181A</code>, surface-2 <code>#161618</code>, surface-3 <code>#1E1E25</code>, track <code>#464648</code>, teks <code>#FFFFFF/#8C8C8C</code>. Terang: bg <code>#F5F5F5</code>, surface <code>#FFFFFF</code>, surface-3 <code>#F8F9FA</code>, hero gelap <code>#1C1926</code>, teks <code>#16161A/#8C8C8C</code>, garis rambut <code>#ECECEC</code>, bayangan maks <code>0 2px 12px rgba(0,0,0,.04)</code>. Violet: primary <code>#6E39FF</code>, gelap <code>#6434E8</code>, terang <code>#8B61FF</code>, grafik <code>#7B4BFF</code>, chip gelap <code>#3D1F8C/#9E7AFF</code>, tint <code>#EDF5FF</code>. Status: amber <code>#FDB022</code> (batang <code>#E8A933</code>), merah <code>#DC3D32</code>, abu grafik <code>#BCBCBC</code>, hitam grafik <code>#2D2D2F</code>; hijau/biru turunan selaras saturasi. Tipografi Plus Jakarta Sans, KPI 40px/600, hero 36px/600, bagian 24px/500, nav 16px/500, chip 12px/500, angka tabular. Geometri: frame 1440, padding 24, sidebar 240 radius 24, header 92, jarak 20–24, padding kartu 32/24, baris bersarang 50 radius 12, tombol 48 radius 12, nav aktif 40 radius 8, chip/pil membulat penuh. Ikon v3: SVG outline inline satu keluarga, stroke 1,75px ujung membulat, nav/header 20px, chip/status 14px; nav aktif putih di atas pil violet, tidak aktif abu redup (menggantikan glif unicode v2). Font disebut sebagai token keluarga saja (tanpa panggilan jaringan) di mockup statis ini.</div>
+
+<h2>1 · Desktop — Ringkasan (mode gelap)</h2>
+<p class="cap">Sidebar tetap berkelompok + badge, konten dua kolom: kiri lebar angka utama, kanan ringkasan akun. Pasangan ekuitas Live vs Uji/Demo dipisah lebih tegas dari referensi: Live = kartu KPI violet solid + label uang asli, Demo netral bergaris putus-putus. Mode rak diulang di header dan sidebar. Palet/tipografi/geometri mengikuti token spesifikasi template: gelap bg #111112, surface #18181A, violet #6E39FF, Plus Jakarta Sans, kartu tanpa garis tepi (pemisahan lewat beda permukaan).</p>
+<div class="frame">
+ <aside class="side">
+  <div class="logo">Fianz<small>Platform Keuangan · dummy</small></div>
+  <div class="grp">UTAMA</div>
+  <div class="mi on"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg> Ringkasan</div>
+  <div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17.5 9 12l3.5 3.5L20 8"/><path d="M14.5 8H20v5.5"/></svg> Trading <span class="bdg">4 posisi</span></div>
+  <div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10l3.5 5L12 20.5 3.5 8.5Z"/><path d="M3.5 8.5h17M12 20.5 8.5 8.5 12 3.5l3.5 5Z"/></svg> Investasi <span class="bdg">segera</span></div>
+  <div class="grp">KEUANGAN</div>
+  <div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><circle cx="16.8" cy="14.8" r="1.1" fill="currentColor" stroke="none"/></svg> Kas &amp; Bank</div>
+  <div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h13M13.5 4 17 7.5 13.5 11"/><path d="M20 16.5H7M10.5 13 7 16.5l3.5 3.5"/></svg> Utang &amp; Piutang</div>
+  <div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v7M8.5 7h7M8.5 17h7"/></svg> Pemasukan &amp; Pengeluaran</div>
+  <div class="grp">LAINNYA</div>
+  <div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg> Target</div>
+  <div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.5h16.5"/><path d="M7.5 20.5v-6M12 20.5V9.5M16.5 20.5v-9"/></svg> Laporan</div>
+  <div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17.5 7H20M4 12h3M11.5 12H20M4 17h11M19.5 17H20"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg> Pengaturan</div>
+  <div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg> Profil</div>
+  <div class="sidefoot">
+   <div class="kick" >Mode rak aktif</div>
+   <div class="rakseg"><span class="on"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg> LIVE</span><span class="off">UJI/DEMO</span></div>
+   <div><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg> Koneksi terminal terhubung</div>
+   <div style="color:var(--amber)"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 19.5H3Z"/><path d="M12 10v4.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> 1 posisi tanpa SL (#887)</div>
+  </div>
+ </aside>
+ <div class="main">
+  <div class="top"><h3>Ringkasan</h3>
+   <span class="chip ok"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg> RAK LIVE — uang asli</span>
+   <span class="chip">Data terakhir 21:30:00 JST</span>
+   <span class="chip bad"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg> Algo Trading: MATI</span>
+  </div>
+  <div class="cols">
+   <div>
+    <div class="pair">
+     <div class="card livecard" style="margin:0">
+      <span class="raktag live"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg> RAK LIVE · UANG ASLI</span>
+      <div class="kick" style="margin-top:10px">Total ekuitas Live · patokan IDR</div>
+      <div class="big">Rp31.840.000</div>
+      <div class="audit">123.000 USC (#100) + 76.000 USC (#887) = 199.000 USC ÷ 100 = 1.990 USD × 16.000</div>
+      <p style="margin:10px 0 0"><span class="chip ok"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5 19.5 18h-15Z"/></svg> +Rp224.000 terealisasi · hari ini (Asia/Tokyo)</span>
+      <span class="chip bad"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18.5 4.5 6h15Z"/></svg> −Rp160.000 melayang · saat ini</span></p>
+     </div>
+     <div class="card democard" style="margin:0">
+      <span class="raktag demo">RAK UJI/DEMO · BUKAN UANG ASLI</span>
+      <div class="kick" style="margin-top:10px">Total ekuitas Uji/Demo · patokan IDR</div>
+      <div class="big" style="color:var(--mut)">Rp239.520.000</div>
+      <div class="audit">10.000 USD (#798) + 4.970 USD (#809) = 14.970 USD × 16.000 · dilaporkan terpisah, tidak masuk total Live</div>
+      <p style="margin:10px 0 0"><span class="chip"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5 19.5 18h-15Z"/></svg> +Rp320.000 terealisasi · hari ini</span>
+      <span class="chip"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18.5 4.5 6h15Z"/></svg> −Rp480.000 melayang · saat ini</span></p>
+     </div>
+    </div>
+
+    <div class="card">
+     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <b>P/L melayang Rak Live</b><span class="mut">deret dummy intraday · IDR</span>
+      <span style="margin-left:auto" class="pills"><span class="pill on">Hari ini</span><span class="pill">7 hari</span><span class="pill">30 hari</span></span>
+     </div>
+     <svg viewBox="0 0 640 230" width="100%" role="img" aria-label="Grafik P/L melayang dengan sumbu dan garis nol">
+      <line x1="64" y1="20" x2="64" y2="196" stroke="#8C8C8C"/>
+      <g font-size="12" fill="#8C8C8C" text-anchor="end">
+       <text x="58" y="34">+160 rb</text><text x="58" y="74">+80 rb</text><text x="58" y="114">0</text>
+       <text x="58" y="154">−80 rb</text><text x="58" y="194">−160 rb</text></g>
+      <g stroke="#26262B"><line x1="64" y1="30" x2="624" y2="30"/><line x1="64" y1="70" x2="624" y2="70"/>
+       <line x1="64" y1="150" x2="624" y2="150"/><line x1="64" y1="190" x2="624" y2="190"/></g>
+      <line x1="64" y1="110" x2="624" y2="110" stroke="#FFFFFF" stroke-width="1.6"/>
+      <polyline fill="none" stroke="#7B4BFF" stroke-width="2.6"
+        points="84,110 154,150 224,130 294,80 364,50 434,90 504,130 574,170 614,190"/>
+      <circle cx="614" cy="190" r="4.5" fill="#DC3D32"/>
+      <g font-size="12" fill="#8C8C8C" text-anchor="middle">
+       <text x="84" y="216">09:00</text><text x="224" y="216">11:00</text><text x="364" y="216">13:00</text>
+       <text x="504" y="216">15:00</text><text x="614" y="216">21:30</text></g>
+     </svg>
+     <div class="mut">Sumbu + garis nol wajib; nilai negatif di bawah nol. Tooltip presisi saat disentuh: <b>21:30 JST · −Rp160.000 (−1.000 USC)</b>. Bukan grafik dekoratif.</div>
+    </div>
+
+    <div class="card">
+     <b>Kesehatan EA — Rak Live</b> <span class="mut">pola ubin seragam</span>
+     <div class="tiles" style="margin-top:12px">
+      <div class="tile"><h4>TC_Breakout <span class="st run"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg> Berjalan</span></h4>
+       <div class="mut">#100 · USC · detak 21:29:58 JST</div>
+       <div class="num pos">+Rp800.000</div><div class="mut">P/L hari ini (terealisasi +2.000 + melayang +3.000 USC) · DD −1,2%</div>
+       <div class="bar"><i style="width:24%"></i></div><div class="mut">24% ke batas risiko harian</div></div>
+      <div class="tile"><h4>TC_Breakout <span class="st warn"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 19.5H3Z"/><path d="M12 10v4.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> Peringatan</span></h4>
+       <div class="mut">#887 · USC · detak 21:29:41 JST</div>
+       <div class="num neg">−Rp736.000</div><div class="mut">P/L hari ini · DD −5,0% · 1 posisi tanpa SL</div>
+       <div class="bar"><i class="warnb" style="width:68%"></i></div><div class="mut">68% ke batas risiko harian</div></div>
+     </div>
+     <p class="mut" style="margin:12px 0 0">Chip status lengkap: <span class="st run"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg> Berjalan</span> <span class="st pause"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg> Jeda</span> <span class="st warn"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 19.5H3Z"/><path d="M12 10v4.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> Peringatan</span> <span class="st err"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg> Error</span> <span class="st err"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg> Terputus</span> — ikon + teks, tidak warna saja. EA rak Uji/Demo tampil hanya saat rak itu aktif.</p>
+    </div>
+   </div>
+
+   <div>
+    <div class="card" style="margin:0">
+     <div class="kick">Ringkasan akun · Rak Live</div>
+     <div class="kv"><span>Ekuitas</span><b>Rp31.840.000</b></div>
+     <div class="kv"><span>Saldo</span><b>Rp32.000.000</b></div>
+     <div class="kv"><span>P/L melayang</span><span class="neg">−Rp160.000</span></div>
+     <div class="kv"><span>Margin terpakai</span><b>Rp1.920.000</b></div>
+     <div class="kv"><span>Margin bebas</span><b>Rp29.920.000</b></div>
+     <div class="kv"><span>Level margin</span><b>1.658,33%</b></div>
+     <div class="kick" style="margin-top:14px">Pemakaian margin</div>
+     <div class="bar"><i style="width:6%"></i></div>
+     <div class="mut">6,0% dari ekuitas · pending tidak masuk margin</div>
+     <div class="kick" style="margin-top:14px">Batas rugi harian (rancangan)</div>
+     <div class="bar"><i class="warnb" style="width:32%"></i></div>
+     <div class="mut">Melayang terburuk hari ini −Rp160.000 dari batas −Rp500.000 · label rancangan, belum tersambung</div>
+    </div>
+    <div class="card">
+     <b>Posisi terbuka terakhir</b> <span class="chip ok">RAK LIVE</span>
+     <div class="kv"><span>XAUUSD · #100 · beli 0,10</span><span class="pos">+1.800 USC</span></div>
+     <div class="kv"><span>GBPUSD · #887 · jual 0,10</span><span class="neg">−2.500 USC</span></div>
+     <div class="kv"><span>EURUSD · #100 · beli 0,10</span><span class="pos">+1.200 USC</span></div>
+     <div class="kv"><span>USDJPY · #887 · beli 0,10</span><span class="neg">−1.500 USC</span></div>
+     <p class="mut" style="margin:10px 0 0">Deal terakhir: XAUUSD tutup <span class="pos">+2.000 USC</span> (#100, hari ini Asia/Tokyo, incl. swap/komisi).</p>
+    </div>
+    <div class="card">
+     <span class="chip warn"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 19.5H3Z"/><path d="M12 10v4.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> Contoh keadaan data basi</span>
+     <p class="mut" style="margin:8px 0 0">Bila data &gt; 15 menit: banner ikon + teks “<svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 19.5H3Z"/><path d="M12 10v4.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> Data basi — terakhir 21:02 JST”, akun basi tetap masuk total berlabel + subtotal basi terpisah. Tidak pernah diam-diam.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<h2>2 · Desktop — Trading (Rak Live aktif)</h2>
+<p class="cap">Tabel posisi rapat untuk banyak posisi, filter pil rak/akun/simbol/EA/status/tanggal, chip status konsisten. Mode rak diulang di header, judul tabel, dan konfirmasi. Mengganti rak mengganti seluruh tabel — baris Live dan Demo tidak pernah satu tabel.</p>
+<div class="frame">
+ <aside class="side">
+  <div class="logo">Fianz<small>Platform Keuangan · dummy</small></div>
+  <div class="grp">UTAMA</div>
+  <div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg> Ringkasan</div>
+  <div class="mi on"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17.5 9 12l3.5 3.5L20 8"/><path d="M14.5 8H20v5.5"/></svg> Trading <span class="bdg">4 posisi</span></div>
+  <div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10l3.5 5L12 20.5 3.5 8.5Z"/><path d="M3.5 8.5h17M12 20.5 8.5 8.5 12 3.5l3.5 5Z"/></svg> Investasi <span class="bdg">segera</span></div>
+  <div class="grp">KEUANGAN</div>
+  <div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><circle cx="16.8" cy="14.8" r="1.1" fill="currentColor" stroke="none"/></svg> Kas &amp; Bank</div><div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h13M13.5 4 17 7.5 13.5 11"/><path d="M20 16.5H7M10.5 13 7 16.5l3.5 3.5"/></svg> Utang &amp; Piutang</div>
+  <div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v7M8.5 7h7M8.5 17h7"/></svg> Pemasukan &amp; Pengeluaran</div>
+  <div class="grp">LAINNYA</div>
+  <div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg> Target</div><div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.5h16.5"/><path d="M7.5 20.5v-6M12 20.5V9.5M16.5 20.5v-9"/></svg> Laporan</div>
+  <div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17.5 7H20M4 12h3M11.5 12H20M4 17h11M19.5 17H20"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg> Pengaturan</div><div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg> Profil</div>
+  <div class="sidefoot"><div class="kick" >Mode rak aktif</div>
+   <div class="rakseg"><span class="on"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg> LIVE</span><span class="off">UJI/DEMO</span></div>
+   <div><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg> Koneksi terminal terhubung</div><div style="color:var(--amber)"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 19.5H3Z"/><path d="M12 10v4.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> 1 posisi tanpa SL (#887)</div></div>
+ </aside>
+ <div class="main">
+  <div class="top"><h3>Trading</h3>
+   <span class="chip ok"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg> RAK LIVE — uang asli</span>
+   <span class="chip">Data terakhir 21:30:00 JST</span>
+   <span class="chip bad"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg> Algo Trading: MATI</span></div>
+  <div class="card" style="margin:0">
+   <b>Posisi terbuka — Rak Live</b> <span class="mut">melayang total <span class="neg">−Rp160.000</span> (−1.000 USC)</span>
+   <div class="pills">
+    <span class="pill on">Rak: Live <svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span><span class="pill">Akun: semua <svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+    <span class="pill">Simbol: semua <svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span><span class="pill">EA: semua <svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+    <span class="pill">Status: semua <svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span><span class="pill">Tanggal: hari ini <svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+   </div>
+   <div class="scrollx"><table>
+    <tr><th>Akun / EA</th><th>Simbol</th><th>Arah</th><th class="r">Lot</th><th class="r">Harga buka</th><th class="r">Harga kini</th><th class="r">SL / TP</th><th>Status</th><th class="r">P/L melayang</th></tr>
+    <tr><td>#100 · TC_Breakout</td><td>XAUUSD</td><td>beli</td><td class="r">0,10</td><td class="r">2.650,00</td><td class="r">2.668,00</td><td class="r">2.640 / 2.680</td><td><span class="st run"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg> Berjalan</span></td><td class="r pos">+1.800 USC</td></tr>
+    <tr><td>#100 · TC_Breakout</td><td>EURUSD</td><td>beli</td><td class="r">0,10</td><td class="r">1,0800</td><td class="r">1,0920</td><td class="r">1,0750 / 1,1000</td><td><span class="st run"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg> Berjalan</span></td><td class="r pos">+1.200 USC</td></tr>
+    <tr><td>#887 · TC_Breakout</td><td>GBPUSD</td><td>jual</td><td class="r">0,10</td><td class="r">1,2700</td><td class="r">1,2950</td><td class="r"><span class="chip warn"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 19.5H3Z"/><path d="M12 10v4.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> tanpa SL</span></td><td><span class="st warn"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 19.5H3Z"/><path d="M12 10v4.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> Peringatan</span></td><td class="r neg">−2.500 USC</td></tr>
+    <tr><td>#887 · TC_Breakout</td><td>USDJPY</td><td>beli</td><td class="r">0,10</td><td class="r">155,00</td><td class="r">153,50</td><td class="r">152,00 / 158,00</td><td><span class="st run"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg> Berjalan</span></td><td class="r neg">−1.500 USC</td></tr>
+   </table></div>
+   <p class="mut">Jumlah baris = melayang akun: #100 <span class="pos">+3.000 USC</span>, #887 <span class="neg">−4.000 USC</span>. Risiko terbuka dari jarak SL Rp2.080.000 + <span class="chip warn"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 19.5H3Z"/><path d="M12 10v4.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> 1 tidak terhitung</span> (tanpa SL, bukan nol). Pending 3.000 USC = Rp480.000 tampil terpisah, tidak masuk margin.</p>
+  </div>
+  <div class="pair" style="margin-top:16px">
+   <div class="card" style="margin:0"><b>Deal terakhir — Rak Live</b>
+    <div class="kv"><span>XAUUSD · #100 · tutup hari ini</span><span class="pos">+2.000 USC</span></div>
+    <div class="kv"><span>GBPUSD · #887 · tutup hari ini</span><span class="neg">−600 USC</span></div>
+    <p class="mut" style="margin:8px 0 0">Terealisasi hari ini <span class="pos">+1.400 USC = +Rp224.000</span> (tanggal Asia/Tokyo, incl. swap/komisi; deposit/withdraw bukan P/L).</p></div>
+   <div class="modal">
+    <span class="raktag live"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg> KONFIRMASI · RAK LIVE</span>
+    <p style="margin:10px 0 4px"><b>Contoh dialog konfirmasi</b> — mode rak selalu diulang di sini agar tidak tertukar dengan Uji/Demo.</p>
+    <p class="mut" style="margin:0">Kontrol EA/risk hanya rancangan berlabel; tidak ada eksekusi uang di prototipe.</p>
+    <p style="margin:12px 0 0"><span class="btn primary">Batal</span> <span class="btn outline">Lanjut (rancangan)</span></p>
+   </div>
+  </div>
+  <div class="tiles" style="margin-top:16px">
+   <div class="tile"><span class="chip off"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/></svg> Keadaan kosong</span><p class="mut">“Belum ada posisi terbuka di Rak Live.” — teks jelas, bukan tabel kosong membingungkan.</p></div>
+   <div class="tile"><span class="chip bad"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg> Keadaan error</span><p class="mut">“Gagal memuat posisi — data terakhir 21:30 JST tetap ditampilkan berlabel.” + tombol coba lagi.</p></div>
+   <div class="tile"><span class="chip bad"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg> Keadaan terputus</span><p class="mut">“Terminal terputus sejak 21:12 JST — angka dibekukan dan ditandai basi, bukan dianggap segar.”</p></div>
+  </div>
+ </div>
+</div>
+
+<h2>3 · Desktop — Investasi, placeholder modul (mode terang, struktur identik)</h2>
+<p class="cap">Mode terang memakai struktur, jarak, dan hierarki yang sama persis dengan mode gelap. Modul belum dibangun tampil kosong rapi — tanpa angka nol yang menyesatkan.</p>
+<div class="frame light">
+ <aside class="side">
+  <div class="logo">Fianz<small>Platform Keuangan · dummy</small></div>
+  <div class="grp">UTAMA</div>
+  <div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg> Ringkasan</div><div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17.5 9 12l3.5 3.5L20 8"/><path d="M14.5 8H20v5.5"/></svg> Trading <span class="bdg">4 posisi</span></div>
+  <div class="mi on"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10l3.5 5L12 20.5 3.5 8.5Z"/><path d="M3.5 8.5h17M12 20.5 8.5 8.5 12 3.5l3.5 5Z"/></svg> Investasi <span class="bdg">segera</span></div>
+  <div class="grp">KEUANGAN</div>
+  <div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><circle cx="16.8" cy="14.8" r="1.1" fill="currentColor" stroke="none"/></svg> Kas &amp; Bank</div><div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h13M13.5 4 17 7.5 13.5 11"/><path d="M20 16.5H7M10.5 13 7 16.5l3.5 3.5"/></svg> Utang &amp; Piutang</div>
+  <div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v7M8.5 7h7M8.5 17h7"/></svg> Pemasukan &amp; Pengeluaran</div>
+  <div class="grp">LAINNYA</div>
+  <div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg> Target</div><div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.5h16.5"/><path d="M7.5 20.5v-6M12 20.5V9.5M16.5 20.5v-9"/></svg> Laporan</div>
+  <div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17.5 7H20M4 12h3M11.5 12H20M4 17h11M19.5 17H20"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg> Pengaturan</div><div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg> Profil</div>
+  <div class="sidefoot"><div class="kick">Mode rak aktif</div>
+   <div class="rakseg"><span class="on"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg> LIVE</span><span class="off">UJI/DEMO</span></div>
+   <div><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg> Koneksi terminal terhubung</div></div>
+ </aside>
+ <div class="main">
+  <div class="top"><h3>Investasi</h3><span class="chip ok"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg> RAK LIVE — uang asli</span>
+   <span class="chip">Data terakhir 21:30:00 JST</span></div>
+  <div class="card empty" style="margin:0">
+   <div class="ic"><svg class="ic-svg ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10l3.5 5L12 20.5 3.5 8.5Z"/><path d="M3.5 8.5h17M12 20.5 8.5 8.5 12 3.5l3.5 5Z"/></svg></div>
+   <p><b>Modul Investasi belum dibangun.</b></p>
+   <p>Placeholder kosong yang rapi: belum ada holding/watchlist di prototipe.<br>
+   Kas &amp; Bank, Utang &amp; Piutang, Pemasukan &amp; Pengeluaran, Target, dan Laporan memakai pola placeholder yang sama sampai modulnya dibangun.</p>
+  </div>
+ </div>
+</div>
+
+<h2>4 · Desktop — Pengaturan</h2>
+<p class="cap">Terkelompok, status tiap setting berlabel: berfungsi / tersimpan belum beraksi / rancangan belum tersambung. Setting lokal per perangkat.</p>
+<div class="frame light">
+ <aside class="side">
+  <div class="logo">Fianz<small>Platform Keuangan · dummy</small></div>
+  <div class="grp">UTAMA</div>
+  <div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg> Ringkasan</div><div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17.5 9 12l3.5 3.5L20 8"/><path d="M14.5 8H20v5.5"/></svg> Trading <span class="bdg">4 posisi</span></div>
+  <div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10l3.5 5L12 20.5 3.5 8.5Z"/><path d="M3.5 8.5h17M12 20.5 8.5 8.5 12 3.5l3.5 5Z"/></svg> Investasi <span class="bdg">segera</span></div>
+  <div class="grp">KEUANGAN</div>
+  <div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><circle cx="16.8" cy="14.8" r="1.1" fill="currentColor" stroke="none"/></svg> Kas &amp; Bank</div><div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h13M13.5 4 17 7.5 13.5 11"/><path d="M20 16.5H7M10.5 13 7 16.5l3.5 3.5"/></svg> Utang &amp; Piutang</div>
+  <div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v7M8.5 7h7M8.5 17h7"/></svg> Pemasukan &amp; Pengeluaran</div>
+  <div class="grp">LAINNYA</div>
+  <div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg> Target</div><div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.5h16.5"/><path d="M7.5 20.5v-6M12 20.5V9.5M16.5 20.5v-9"/></svg> Laporan</div>
+  <div class="mi on"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17.5 7H20M4 12h3M11.5 12H20M4 17h11M19.5 17H20"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg> Pengaturan</div><div class="mi"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg> Profil</div>
+  <div class="sidefoot"><div class="kick">Mode rak aktif</div>
+   <div class="rakseg"><span class="on"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg> LIVE</span><span class="off">UJI/DEMO</span></div>
+   <div><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg> Koneksi terminal terhubung</div></div>
+ </aside>
+ <div class="main">
+  <div class="top"><h3>Pengaturan</h3><span class="chip ok"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg> RAK LIVE — uang asli</span></div>
+  <div class="card" style="margin:0">
+   <div class="kick">Tampilan &amp; data</div>
+   <div class="setrow"><span>Tema gelap / terang <span class="mut">(struktur identik)</span></span><span><span class="tag fn">BERFUNGSI</span> <b>Gelap <svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></b></span></div>
+   <div class="setrow"><span>Mata uang patokan <span class="mut">(bawaan IDR)</span></span><span><span class="tag fn">BERFUNGSI</span> <b>IDR <svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></b></span></div>
+   <div class="setrow"><span>Kurs USD→IDR <span class="mut">simulasi dummy bercap waktu; manual menang berlabel aktif sejak kapan; &gt; 4 hari = basi; hilang = total tidak lengkap</span></span><span><span class="tag fn">BERFUNGSI</span> <b>16.000</b></span></div>
+   <div class="setrow"><span>Ambang basi data akun <span class="mut">bawaan 15 menit; akun basi tetap masuk total berlabel</span></span><span><span class="tag fn">BERFUNGSI</span> <b>15 mnt</b></span></div>
+   <div class="kick" style="margin-top:18px">Peringatan &amp; laporan</div>
+   <div class="setrow"><span>Batas peringatan · periode laporan</span><span class="tag sv">TERSIMPAN — BELUM BERAKSI</span></div>
+   <div class="kick" style="margin-top:18px">EA / risk</div>
+   <div class="setrow"><span>Batas rugi harian · risk per EA/akun <span class="mut">konfirmasi berlabel rak + catatan perubahan lokal</span></span><span class="tag ds">RANCANGAN — BELUM TERSAMBUNG</span></div>
+   <div class="setrow"><span>Reset semua ke bawaan aman</span><span class="pill">Reset</span></div>
+   <p class="mut">Tidak ada kontrol eksekusi uang (order/transfer/withdraw) di mana pun.</p>
+  </div>
+ </div>
+</div>
+
+<h2>5 · HP — Ringkasan &amp; Trading</h2>
+<p class="cap">Bukan satu gulungan panjang: strip sticky di atas selalu menampilkan P/L melayang, level margin, drawdown terburuk, dan error/peringatan EA; navigasi bawah berlabel teks. Huruf isi ≥14–15px.</p>
+<div class="phones">
+ <div class="phone">
+  <div class="sticky">
+   <span>P/L melayang<b class="neg">−Rp160 rb</b></span>
+   <span>Level margin<b>1.658%</b></span>
+   <span>DD terburuk<b class="neg">−5,0%</b></span>
+   <span>EA<b style="color:var(--amber)"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 19.5H3Z"/><path d="M12 10v4.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> 1 peringatan</b></span>
+  </div>
+  <div class="ph-body">
+   <b style="font-size:19px">Ringkasan</b> <span class="chip" style="float:right">21:30 JST</span>
+   <div class="ph-rak"><span class="on"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg> RAK LIVE</span><span class="off">UJI/DEMO</span></div>
+   <div class="card livecard" style="margin:0">
+    <span class="raktag live"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg> LIVE · UANG ASLI</span>
+    <div class="kick" style="margin-top:8px">Total ekuitas Live · IDR</div>
+    <div class="big" style="font-size:32px">Rp31.840.000</div>
+    <div class="audit">199.000 USC ÷ 100 = 1.990 USD × 16.000</div>
+    <p style="margin:8px 0 0"><span class="chip ok"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5 19.5 18h-15Z"/></svg> +Rp224 rb hari ini</span> <span class="chip bad"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18.5 4.5 6h15Z"/></svg> −Rp160 rb melayang</span></p>
+   </div>
+   <div class="card democard">
+    <span class="raktag demo">UJI/DEMO · BUKAN UANG ASLI</span>
+    <div class="num" style="color:#4b5563;margin-top:6px">Rp239.520.000</div>
+    <div class="audit">14.970 USD × 16.000 · terpisah, tidak dijumlah ke Live</div>
+   </div>
+   <div class="card">
+    <b>Kesehatan EA · Live</b>
+    <div class="kv"><span>TC_Breakout #100</span><span class="st run"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg> Berjalan</span></div>
+    <div class="kv"><span>TC_Breakout #887 · tanpa SL</span><span class="st warn"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 19.5H3Z"/><path d="M12 10v4.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> Peringatan</span></div>
+    <p class="mut" style="margin:8px 0 0"><span class="chip bad"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg> Algo Trading: MATI</span> <span class="chip">Data 21:30:00 JST</span></p>
+   </div>
+  </div>
+  <div class="bottomnav"><b><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><br>Ringkasan</b><span><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17.5 9 12l3.5 3.5L20 8"/><path d="M14.5 8H20v5.5"/></svg><br>Trading</span><span><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10l3.5 5L12 20.5 3.5 8.5Z"/><path d="M3.5 8.5h17M12 20.5 8.5 8.5 12 3.5l3.5 5Z"/></svg><br>Investasi</span><span><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><circle cx="16.8" cy="14.8" r="1.1" fill="currentColor" stroke="none"/></svg><br>Kas</span><span><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17.5 7H20M4 12h3M11.5 12H20M4 17h11M19.5 17H20"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg><br>Atur</span></div>
+ </div>
+
+ <div class="phone">
+  <div class="sticky">
+   <span>P/L melayang<b class="neg">−Rp160 rb</b></span>
+   <span>Level margin<b>1.658%</b></span>
+   <span>DD terburuk<b class="neg">−5,0%</b></span>
+   <span>EA<b style="color:var(--amber)"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 19.5H3Z"/><path d="M12 10v4.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> 1 peringatan</b></span>
+  </div>
+  <div class="ph-body">
+   <b style="font-size:19px">Trading</b> <span class="chip ok" style="float:right"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg> RAK LIVE</span>
+   <div class="pills"><span class="pill on">Rak: Live</span><span class="pill">Akun <svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span><span class="pill">Simbol <svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span><span class="pill">Status <svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></div>
+   <div class="card" style="margin:0"><b>XAUUSD · beli 0,10</b> <span class="st run" style="float:right"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg> Berjalan</span>
+    <div class="mut">#100 · TC_Breakout · 2.650,00 → 2.668,00</div>
+    <div class="num pos">+1.800 USC</div></div>
+   <div class="card"><b>GBPUSD · jual 0,10</b> <span class="st warn" style="float:right"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 19.5H3Z"/><path d="M12 10v4.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> Peringatan</span>
+    <div class="mut">#887 · TC_Breakout · 1,2700 → 1,2950 · <b>tanpa SL</b></div>
+    <div class="num neg">−2.500 USC</div></div>
+   <div class="card"><b>EURUSD · beli 0,10</b> <span class="st run" style="float:right"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg> Berjalan</span>
+    <div class="mut">#100 · TC_Breakout · 1,0800 → 1,0920</div>
+    <div class="num pos">+1.200 USC</div></div>
+   <div class="card"><b>USDJPY · beli 0,10</b> <span class="st run" style="float:right"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg> Berjalan</span>
+    <div class="mut">#887 · TC_Breakout · 155,00 → 153,50</div>
+    <div class="num neg">−1.500 USC</div></div>
+   <p class="mut">Kartu posisi di HP (bukan tabel menyusut); angka penting tidak disembunyikan. Deal terakhir <span class="pos">+2.000 USC</span> (#100).</p>
+  </div>
+  <div class="bottomnav"><span><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><br>Ringkasan</span><b><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17.5 9 12l3.5 3.5L20 8"/><path d="M14.5 8H20v5.5"/></svg><br>Trading</b><span><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10l3.5 5L12 20.5 3.5 8.5Z"/><path d="M3.5 8.5h17M12 20.5 8.5 8.5 12 3.5l3.5 5Z"/></svg><br>Investasi</span><span><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><circle cx="16.8" cy="14.8" r="1.1" fill="currentColor" stroke="none"/></svg><br>Kas</span><span><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17.5 7H20M4 12h3M11.5 12H20M4 17h11M19.5 17H20"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg><br>Atur</span></div>
+ </div>
+</div>
+
+<h2>6 · HP — Placeholder &amp; Pengaturan (ringkas)</h2>
+<div class="phones">
+ <div class="phone light">
+  <div class="ph-body">
+   <b style="font-size:19px">Investasi</b> <span class="chip ok" style="float:right"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg> RAK LIVE</span>
+   <div class="card empty" style="margin-top:14px"><div class="ic"><svg class="ic-svg ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10l3.5 5L12 20.5 3.5 8.5Z"/><path d="M3.5 8.5h17M12 20.5 8.5 8.5 12 3.5l3.5 5Z"/></svg></div>
+    <p><b>Modul Investasi belum dibangun.</b></p>
+    <p>Placeholder kosong rapi, tanpa angka nol menyesatkan.</p></div>
+  </div>
+  <div class="bottomnav"><span><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><br>Ringkasan</span><span><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17.5 9 12l3.5 3.5L20 8"/><path d="M14.5 8H20v5.5"/></svg><br>Trading</span><b><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10l3.5 5L12 20.5 3.5 8.5Z"/><path d="M3.5 8.5h17M12 20.5 8.5 8.5 12 3.5l3.5 5Z"/></svg><br>Investasi</b><span><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><circle cx="16.8" cy="14.8" r="1.1" fill="currentColor" stroke="none"/></svg><br>Kas</span><span><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17.5 7H20M4 12h3M11.5 12H20M4 17h11M19.5 17H20"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg><br>Atur</span></div>
+ </div>
+ <div class="phone light">
+  <div class="ph-body">
+   <b style="font-size:19px">Pengaturan</b> <span class="chip ok" style="float:right"><svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg> RAK LIVE</span>
+   <div class="card" style="margin-top:14px">
+    <div class="setrow"><span>Tema</span><span><span class="tag fn">BERFUNGSI</span> <b>Gelap <svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></b></span></div>
+    <div class="setrow"><span>Patokan</span><span><span class="tag fn">BERFUNGSI</span> <b>IDR <svg class="ic-svg ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></b></span></div>
+    <div class="setrow"><span>Kurs USD→IDR</span><span><span class="tag fn">BERFUNGSI</span> <b>16.000</b></span></div>
+    <div class="setrow"><span>Ambang basi</span><span><span class="tag fn">BERFUNGSI</span> <b>15 mnt</b></span></div>
+    <div class="setrow"><span>Batas rugi harian</span><span class="tag ds">RANCANGAN</span></div>
+   </div>
+   <p class="mut">Status tiap setting tetap berlabel di HP; kontrol sejajar, satu header.</p>
+  </div>
+  <div class="bottomnav"><span><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><br>Ringkasan</span><span><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17.5 9 12l3.5 3.5L20 8"/><path d="M14.5 8H20v5.5"/></svg><br>Trading</span><span><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10l3.5 5L12 20.5 3.5 8.5Z"/><path d="M3.5 8.5h17M12 20.5 8.5 8.5 12 3.5l3.5 5Z"/></svg><br>Investasi</span><span><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><circle cx="16.8" cy="14.8" r="1.1" fill="currentColor" stroke="none"/></svg><br>Kas</span><b><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17.5 7H20M4 12h3M11.5 12H20M4 17h11M19.5 17H20"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg><br>Atur</b></div>
+ </div>
+</div>
+
+<h2>Aturan yang dikunci mockup ini</h2>
+<ul class="rules">
+<li><b>Menu lengkap sejak awal:</b> Ringkasan, Trading, Investasi, Kas &amp; Bank, Utang &amp; Piutang, Pemasukan &amp; Pengeluaran, Target, Laporan, Pengaturan, Profil — berkelompok, item aktif jelas, badge hitungan; modul belum dibangun = placeholder kosong.</li>
+<li><b>Rak mustahil tertukar:</b> Live beraksen + label uang asli, Uji/Demo netral garis putus-putus + label bukan uang asli; mode rak diulang di sidebar, header, judul tabel, konfirmasi, dan HP. Tidak pernah dijumlah.</li>
+<li><b>Angka dataset dummy v3:</b> Live Rp31.840.000 (199.000 USC ÷100 = 1.990 USD ×16.000), Uji/Demo Rp239.520.000 (14.970 USD ×16.000); USC selalu berlabel dan dikonversi dulu.</li>
+<li><b>Grafik akurat:</b> sumbu, garis nol, negatif di bawah nol, kontrol rentang, tooltip presisi — bukan dekoratif.</li>
+<li><b>Status ikon + teks + tanda +/−</b> di semua chip dan angka P/L; format angka konsisten, tabular, huruf isi ≥14–15px.</li>
+<li><b>Keadaan jujur:</b> waktu data terakhir selalu tampil; data basi, kosong, error, terputus berlabel ikon+teks; Algo Trading mati ditampilkan eksplisit.</li>
+<li><b>HP:</b> strip sticky P/L melayang + level margin + DD terburuk + peringatan EA, navigasi bawah berlabel teks.</li>
+<li><b>Batas prototipe:</b> data dummy, tanpa data asli, tanpa eksekusi uang, tanpa jaringan keuangan, kontrol EA/risk hanya rancangan berlabel. Mockup saja — belum build ulang sebelum disetujui Paint.</li>
+</ul>
+<p class="mut" style="margin-top:18px">Menunggu verifikasi Paint: mockup arah Fianz v2 (token template) ini disetujui / dikoreksi sebelum build apa pun dimulai. — Bidara</p>
+
+</div></body></html>

@@ -54,9 +54,9 @@ export const SETTINGS_REGISTRY: SettingDef[] = [
     type: 'card-order', status: 'berfungsi',
     defaultValue: ['ringkasan_rak', 'akun', 'kesehatan', 'pending', 'investasi'] },
   { id: 'theme', label: 'Tema tampilan', group: 'Tampilan & data',
-    desc: 'Ledger Tenang terang atau gelap.',
-    type: 'enum', options: ['default', 'gelap'], status: 'berfungsi',
-    defaultValue: 'default' },
+    desc: 'Arah Fianz gelap atau terang; struktur identik, hanya token warna berganti.',
+    type: 'enum', options: ['gelap', 'terang'], status: 'berfungsi',
+    defaultValue: 'gelap' },
   { id: 'refresh_interval_seconds', label: 'Interval refresh simulasi',
     group: 'Tampilan & data',
     desc: 'Prototipe tanpa jaringan: refresh pertama menerapkan skenario data segar S1 (angka berubah berlabel), refresh berikutnya hanya memajukan jam simulasi.',
@@ -78,9 +78,9 @@ export const SETTINGS_REGISTRY: SettingDef[] = [
     type: 'ea-risk', status: 'rancangan', defaultValue: {}, audit: true },
   { id: 'ea_daily_limit', label: 'Batas harian EA (Rp)',
     group: 'EA / risk',
-    desc: 'Rancangan berlabel: belum tersambung ke EA mana pun, tidak mengeksekusi uang. Perubahan wajib konfirmasi + catatan lokal.',
+    desc: 'Rancangan berlabel (bawaan contoh dummy Rp500.000 sesuai mockup v3): belum tersambung ke EA mana pun, tidak mengeksekusi uang. Perubahan wajib konfirmasi berlabel rak + catatan lokal.',
     type: 'number', min: 0, max: 100000000000, unit: 'Rp',
-    status: 'rancangan', defaultValue: null, audit: true },
+    status: 'rancangan', defaultValue: 500000, audit: true },
 ]
 
 export type SettingValues = Record<string, unknown>
