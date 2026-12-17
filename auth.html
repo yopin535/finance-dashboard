@@ -1,0 +1,69 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finance Dashboard — Masuk / Daftar</title>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<style>
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#111112;color:#fff;margin:0;display:flex;justify-content:center;padding:24px}
+.card{background:#18181A;border-radius:20px;padding:32px;max-width:420px;width:100%}
+h1{font-size:24px;margin:0 0 8px}.muted{color:#8C8C8C;font-size:14px;line-height:1.5}
+label{display:block;font-size:14px;margin:16px 0 6px}
+input{width:100%;box-sizing:border-box;background:#1E1E25;border:1px solid #464648;color:#fff;border-radius:12px;padding:12px;font-size:15px}
+button{width:100%;margin-top:16px;background:#6E39FF;color:#fff;border:0;border-radius:12px;padding:14px;font-size:15px;font-weight:600;cursor:pointer}
+button.ghost{background:#1E1E25}
+#msg{margin-top:16px;font-size:14px;line-height:1.5;white-space:pre-wrap}
+.cf-turnstile{margin-top:16px}
+</style></head><body><div class="card">
+<h1>Finance Dashboard</h1>
+<p class="muted">Daftar atau masuk untuk mencoba fondasi produksi. Pengguna baru mulai kosong berpanduan — belum ada data asli.</p>
+<div id="authbox">
+<label>Email</label><input id="email" type="email" autocomplete="email">
+<label>Kata sandi</label><input id="password" type="password" autocomplete="current-password">
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAGz0J50cKPlCT57i" data-callback="onCaptcha"></div>
+<button id="btn-login">Masuk</button>
+<button id="btn-signup" class="ghost">Daftar akun baru</button>
+</div>
+<div id="userbox" hidden>
+<p class="muted" id="who"></p>
+<button id="btn-settings">Uji simpan &amp; baca setting profil</button>
+<button id="btn-logout" class="ghost">Keluar</button>
+</div>
+<div id="msg"></div>
+<p class="muted"><a href="./" style="color:#9E7AFF">← Kembali ke prototipe</a></p>
+</div>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
+const sb = createClient('https://dlhvhhcikeoqjqzokkvt.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRsaHZoaGNpa2VvcWpxem9ra3Z0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczOTUwOTYsImV4cCI6MjExMjk3MTA5Nn0.4JC1t63AU6ES3-_XPksKj5mcLWoCC78Z7GkTp1x0UP8')
+let captchaToken = null
+window.onCaptcha = t => { captchaToken = t }
+const $ = id => document.getElementById(id)
+const say = t => { $('msg').textContent = t }
+async function refresh(){
+  const { data } = await sb.auth.getSession()
+  const user = data.session?.user
+  $('authbox').hidden = !!user; $('userbox').hidden = !user
+  if (user) $('who').textContent = 'Masuk sebagai ' + user.email
+}
+$('btn-signup').onclick = async () => {
+  if (!captchaToken) return say('Selesaikan CAPTCHA dulu.')
+  const { error } = await sb.auth.signUp({ email:$('email').value, password:$('password').value,
+    options:{ captchaToken, emailRedirectTo:'https://yopin535.github.io/finance-dashboard/auth.html' } })
+  say(error ? 'Gagal daftar: '+error.message : 'Pendaftaran diterima. Cek email untuk tautan verifikasi, lalu masuk di halaman ini.')
+}
+$('btn-login').onclick = async () => {
+  if (!captchaToken) return say('Selesaikan CAPTCHA dulu.')
+  const { error } = await sb.auth.signInWithPassword({ email:$('email').value, password:$('password').value, options:{ captchaToken } })
+  say(error ? 'Gagal masuk: '+error.message : 'Berhasil masuk.')
+  refresh()
+}
+$('btn-logout').onclick = async () => { await sb.auth.signOut(); say('Sudah keluar.'); refresh() }
+$('btn-settings').onclick = async () => {
+  const { data:{ user } } = await sb.auth.getUser()
+  const up = await sb.from('profile_settings').upsert(
+    { owner_profile_id:user.id, setting_key:'uji_coba', setting_value:{ dari:'auth.html', pada:new Date().toISOString() }, },
+    { onConflict:'owner_profile_id,setting_key' })
+  if (up.error) return say('Simpan setting gagal: '+up.error.message)
+  const rd = await sb.from('profile_settings').select('setting_key,setting_value,updated_at').eq('setting_key','uji_coba')
+  say(rd.error ? 'Baca setting gagal: '+rd.error.message : 'Setting tersimpan & terbaca milikmu sendiri:\n'+JSON.stringify(rd.data,null,2))
+}
+refresh()
+</script></body></html>
