@@ -1,6 +1,7 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Finance Dashboard — Masuk / Daftar</title>
+<script>window.__captchaToken=null;window.onCaptcha=t=>{window.__captchaToken=t};window.onCaptchaExpired=()=>{window.__captchaToken=null}</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <style>
 body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#111112;color:#fff;margin:0;display:flex;justify-content:center;padding:24px}
@@ -18,7 +19,7 @@ button.ghost{background:#1E1E25}
 <div id="authbox">
 <label>Email</label><input id="email" type="email" autocomplete="email">
 <label>Kata sandi</label><input id="password" type="password" autocomplete="current-password">
-<div class="cf-turnstile" data-sitekey="0x4AAAAAAGz0J50cKPlCT57i" data-callback="onCaptcha"></div>
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAGz0J50cKPlCT57i" data-callback="onCaptcha" data-expired-callback="onCaptchaExpired"></div>
 <button id="btn-login">Masuk</button>
 <button id="btn-signup" class="ghost">Daftar akun baru</button>
 </div>
@@ -33,8 +34,8 @@ button.ghost{background:#1E1E25}
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
 const sb = createClient('https://dlhvhhcikeoqjqzokkvt.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRsaHZoaGNpa2VvcWpxem9ra3Z0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczOTUwOTYsImV4cCI6MjExMjk3MTA5Nn0.4JC1t63AU6ES3-_XPksKj5mcLWoCC78Z7GkTp1x0UP8')
-let captchaToken = null
-window.onCaptcha = t => { captchaToken = t }
+const getCaptcha = () => window.__captchaToken || (window.turnstile ? turnstile.getResponse() : null)
+const resetCaptcha = () => { window.__captchaToken=null; if(window.turnstile) turnstile.reset() }
 const $ = id => document.getElementById(id)
 const say = t => { $('msg').textContent = t }
 async function refresh(){
@@ -44,15 +45,15 @@ async function refresh(){
   if (user) $('who').textContent = 'Masuk sebagai ' + user.email
 }
 $('btn-signup').onclick = async () => {
-  if (!captchaToken) return say('Selesaikan CAPTCHA dulu.')
+  const captchaToken = getCaptcha(); if (!captchaToken) return say('Selesaikan CAPTCHA dulu.')
   const { error } = await sb.auth.signUp({ email:$('email').value, password:$('password').value,
     options:{ captchaToken, emailRedirectTo:'https://yopin535.github.io/finance-dashboard/auth.html' } })
-  say(error ? 'Gagal daftar: '+error.message : 'Pendaftaran diterima. Cek email untuk tautan verifikasi, lalu masuk di halaman ini.')
+  resetCaptcha(); say(error ? 'Gagal daftar: '+error.message : 'Pendaftaran diterima. Cek email untuk tautan verifikasi, lalu masuk di halaman ini.')
 }
 $('btn-login').onclick = async () => {
-  if (!captchaToken) return say('Selesaikan CAPTCHA dulu.')
+  const captchaToken = getCaptcha(); if (!captchaToken) return say('Selesaikan CAPTCHA dulu.')
   const { error } = await sb.auth.signInWithPassword({ email:$('email').value, password:$('password').value, options:{ captchaToken } })
-  say(error ? 'Gagal masuk: '+error.message : 'Berhasil masuk.')
+  resetCaptcha(); say(error ? 'Gagal masuk: '+error.message : 'Berhasil masuk.')
   refresh()
 }
 $('btn-logout').onclick = async () => { await sb.auth.signOut(); say('Sudah keluar.'); refresh() }
