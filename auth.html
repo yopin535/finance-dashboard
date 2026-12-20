@@ -10,7 +10,9 @@ body.dashboard .card{max-width:920px;background:transparent;padding:8px}
 body.dashboard h1{font-size:28px}
 #summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.topbar button{width:auto;margin:0;padding:10px 18px}
+.topbar button{width:auto;margin:0;padding:12px 22px;font-size:15px}
+#btn-logout{background:#2A2145;color:#fff;border:2px solid #6E39FF;border-radius:12px;box-shadow:0 0 0 1px rgba(110,57,255,.35)}
+#btn-logout:hover{background:#6E39FF}
 h1{font-size:24px;margin:0 0 8px}.muted{color:#8C8C8C;font-size:14px;line-height:1.5}
 label{display:block;font-size:14px;margin:16px 0 6px}
 input{width:100%;box-sizing:border-box;background:#1E1E25;border:1px solid #464648;color:#fff;border-radius:12px;padding:12px;font-size:15px}
@@ -23,7 +25,7 @@ button.ghost{background:#1E1E25}
 .chip{display:inline-block;background:#2A2145;color:#B79CFF;border-radius:999px;padding:2px 10px;font-size:12px;margin-left:8px}
 .row{display:flex;justify-content:space-between;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}
 </style></head><body><div class="card">
-<div class="topbar"><h1 id="heading">Finance Dashboard</h1><button id="btn-logout" class="ghost" hidden>Keluar</button></div>
+<div class="topbar"><h1 id="heading">Finance Dashboard</h1><button id="btn-logout" class="ghost" hidden>⎋ Keluar</button></div>
 <p class="muted" id="intro">Masuk untuk melihat ringkasan rakmu. Pengguna baru mulai kosong berpanduan.</p>
 <div id="authbox">
 <label>Email</label><input id="email" type="email" autocomplete="email">
