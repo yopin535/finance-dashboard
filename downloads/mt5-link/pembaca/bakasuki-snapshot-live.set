@@ -1,0 +1,7 @@
+InpRack=live
+InpIntervalSeconds=60
+InpHeartbeatMode=0
+InpHeartbeatGlobalVar=
+InpUseCommonFiles=false
+InpSnapshotFileName=
+InpAllowAccountModeMismatch=false

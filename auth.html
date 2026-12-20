@@ -56,7 +56,7 @@ body.dashboard .card{max-width:none;padding:0}
 <button id="btn-login">Masuk</button>
 <button id="btn-signup" class="ghost">Daftar akun baru</button>
 </div>
-<div id="userbox" hidden><div class="shell"><aside class="sidebar"><div class="brand">Fianz</div><div class="brand-sub">Platform Keuangan</div><div class="nav-label">UTAMA</div><button class="nav-item active" data-view="ringkasan"><span>▦</span>Ringkasan</button><button class="nav-item" data-view="trading"><span>↗</span>Trading<span class="soon">segera</span></button><button class="nav-item" data-view="investasi"><span>◆</span>Investasi<span class="soon">segera</span></button><div class="nav-label">KEUANGAN</div><button class="nav-item" data-view="kas"><span>▭</span>Kas & Bank<span class="soon">segera</span></button><button class="nav-item" data-view="utang"><span>⇄</span>Utang & Piutang<span class="soon">segera</span></button><button class="nav-item" data-view="pemasukan"><span>±</span>Pemasukan & Pengeluaran<span class="soon">segera</span></button><div class="nav-label">LAINNYA</div><button class="nav-item" data-view="target"><span>◎</span>Target<span class="soon">segera</span></button><button class="nav-item" data-view="laporan"><span>▥</span>Laporan<span class="soon">segera</span></button><button class="nav-item" data-view="pengaturan"><span>⚙</span>Pengaturan & Profil<span class="soon">segera</span></button><button id="btn-logout-side" style="margin-top:auto">⎋ Keluar</button></aside><main class="main">
+<div id="userbox" hidden><div class="shell"><aside class="sidebar"><div class="brand">Fianz</div><div class="brand-sub">Platform Keuangan</div><div class="nav-label">UTAMA</div><button class="nav-item active" data-view="ringkasan"><span>▦</span>Ringkasan</button><button class="nav-item" data-view="trading"><span>↗</span>Trading</button><button class="nav-item" data-view="investasi"><span>◆</span>Investasi<span class="soon">segera</span></button><div class="nav-label">KEUANGAN</div><button class="nav-item" data-view="kas"><span>▭</span>Kas & Bank<span class="soon">segera</span></button><button class="nav-item" data-view="utang"><span>⇄</span>Utang & Piutang<span class="soon">segera</span></button><button class="nav-item" data-view="pemasukan"><span>±</span>Pemasukan & Pengeluaran<span class="soon">segera</span></button><div class="nav-label">LAINNYA</div><button class="nav-item" data-view="target"><span>◎</span>Target<span class="soon">segera</span></button><button class="nav-item" data-view="laporan"><span>▥</span>Laporan<span class="soon">segera</span></button><button class="nav-item" data-view="pengaturan"><span>⚙</span>Pengaturan & Profil<span class="soon">segera</span></button><button id="btn-logout-side" style="margin-top:auto">⎋ Keluar</button></aside><main class="main">
 <div class="topbar"><h1 id="view-title">Ringkasan</h1></div><p class="muted" id="who"></p>
 <div class="modebar" role="group" aria-label="Mode data">
 <button id="btn-mode-asli" aria-pressed="true">● Data Asli</button>
@@ -77,6 +77,26 @@ body.dashboard .card{max-width:none;padding:0}
 <button id="m-save" style="width:auto;padding:12px 22px">+ Tambah Data</button>
 <button id="m-cancel" class="ghost" style="width:auto;padding:12px 22px" hidden>Batal ubah</button>
 <div id="m-list"></div></div>
+
+<div id="trading-box" hidden>
+<div class="rack"><h2>Status Rak Tertaut</h2><div id="rack-status"><p class="muted">Memuat status rak…</p></div></div>
+<div class="rack"><h2>Tautkan Terminal MT5</h2>
+<p class="muted">Satu kredensial untuk satu rak. Yang terkirim hanya ringkasan terpilih: total ekuitas per rak, P/L hari ini, kesehatan EA — tidak pernah posisi detail atau nomor akun. Pembaca di terminal hanya membaca, tidak membuka order.</p>
+<ol style="line-height:1.9;font-size:15px">
+<li><strong>Buat kredensial rak</strong> di bawah ini. Kunci tampil <strong>sekali saja</strong> — salin dan simpan di tempat aman, jangan kirim lewat chat.</li>
+<li><strong>Unduh paketnya:</strong> <a href="./downloads/mt5-link/pembaca/BakasukiSnapshotReader.mq5" download>Pembaca Snapshot (.mq5)</a> · <a href="./downloads/mt5-link/pembaca/bakasuki-snapshot-live.set" download>contoh .set Live</a> · <a href="./downloads/mt5-link/pembaca/bakasuki-snapshot-uji-demo.set" download>contoh .set Uji/Demo</a> · pengirim: <a href="./downloads/mt5-link/pengirim/main.py" download>main.py</a> <a href="./downloads/mt5-link/pengirim/pasang.py" download>pasang.py</a> <a href="./downloads/mt5-link/pengirim/sender.py" download>sender.py</a> <a href="./downloads/mt5-link/pengirim/snapshot_reader.py" download>snapshot_reader.py</a> <a href="./downloads/mt5-link/pengirim/credential_vault.py" download>credential_vault.py</a> <a href="./downloads/mt5-link/pengirim/ntp_client.py" download>ntp_client.py</a> <a href="./downloads/mt5-link/pengirim/transport_https.py" download>transport_https.py</a> <a href="./downloads/mt5-link/pengirim/contoh-config-live.json" download>contoh config Live</a> <a href="./downloads/mt5-link/pengirim/contoh-config-uji-demo.json" download>contoh config Uji</a></li>
+<li><strong>Pasang pembaca di terminal:</strong> salin <code>BakasukiSnapshotReader.mq5</code> ke <code>MQL5\Experts</code> terminalmu, kompilasi di MetaEditor (F7), lalu pasang ke satu chart dengan input <code>InpRack=live</code> untuk akun asli atau <code>InpRack=uji_demo</code> untuk demo. Algo Trading boleh menyala; pembaca tidak berdagang.</li>
+<li><strong>Siapkan pengirim di VPS/PC yang sama:</strong> buat <code>config-live.json</code> dari contohnya — isi <code>endpoint</code> dengan <code>https://dlhvhhcikeoqjqzokkvt.supabase.co/functions/v1/sync-summaries</code> dan <code>snapshot_path</code> menunjuk berkas <code>snapshot-live.json</code> di <code>MQL5\Files</code> terminalmu.</li>
+<li><strong>Simpan kredensial:</strong> jalankan <code>python pasang.py --config config-live.json --simpan-kredensial</code>, tempel ID kredensial + kunci dari langkah 1. Tersimpan terenkripsi DPAPI di mesin itu saja.</li>
+<li><strong>Cek lalu jalankan:</strong> <code>python pasang.py --config config-live.json --cek</code> harus lulus, lalu jadwalkan <code>python main.py --config config-live.json</code> tiap 60 detik (Task Scheduler Windows). Ulangi untuk rak Uji/Demo bila perlu.</li>
+<li><strong>Verifikasi:</strong> dalam ±1 menit status rak di atas berubah Segar dan angkanya tampil di Ringkasan. Lewat 15 menit tanpa kiriman, angka berlabel Basi — bukan nol.</li>
+</ol>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
+<div><label>Rak</label><select id="cred-shelf" style="width:100%;box-sizing:border-box;background:#1E1E25;border:1px solid #464648;color:#fff;border-radius:12px;padding:12px;font-size:15px"><option value="live">Live (uang asli)</option><option value="uji">Uji/Demo</option></select></div>
+<div><label>Label</label><input id="cred-label" placeholder="mis. Terminal Live saya" maxlength="60"></div></div>
+<button id="cred-issue" style="width:auto;padding:12px 22px">Buat Kredensial Rak</button>
+<div id="cred-result"></div>
+</div></div>
 <div id="view-empty" class="view-empty" hidden></div>
 </main></div></div>
 <div id="msg"></div>
@@ -190,6 +210,35 @@ const _setMode=window.setMode
 window.setMode=m=>{_setMode(m);$('manual-box').hidden=m==='demo';if(m==='asli')loadManual()}
 $('btn-mode-asli').onclick=()=>setMode('asli');$('btn-mode-demo').onclick=()=>setMode('demo');$('btn-back-asli').onclick=()=>setMode('asli')
 const _r=refresh;refresh=async()=>{await _r();const{data}=await sb.auth.getSession();if(data.session)loadManual()}
-setInterval(()=>{if(!$('userbox').hidden&&mode==='asli')loadSummary()},60000)
+
+async function loadRackStatus(){
+ const{data,error}=await sb.from('sync_summaries_current').select('rak,currency,total_equity,pl_today,ea_health_status,data_as_of,is_stale')
+ const box=$('rack-status');if(!box)return
+ if(error){box.innerHTML='<p class="muted">Status rak gagal dimuat: '+esc(error.message)+'</p>';return}
+ const labels={live:'Rak Live',uji_demo:'Rak Uji/Demo'}
+ box.innerHTML=['live','uji_demo'].map(rak=>{const r=(data||[]).find(x=>x.rak===rak)
+  if(!r)return '<div class="row"><span>'+labels[rak]+'</span><span class="muted">Belum tertaut — ikuti langkah di bawah.</span></div>'
+  const age=Math.max(0,Math.round((Date.now()-Date.parse(r.data_as_of))/1000))
+  return '<div class="row"><span>'+labels[rak]+' <span class="chip">'+(r.is_stale?'Basi':'Segar')+' · '+(age<90?age+' dtk lalu':Math.round(age/60)+' mnt lalu')+'</span></span><span>'+fmt(r.total_equity,r.currency)+' · P/L '+(Number(r.pl_today)>=0?'+':'')+fmt(r.pl_today,r.currency)+' · EA '+(health[r.ea_health_status]||r.ea_health_status)+'</span></div>'}).join('')
+}
+$('cred-issue').onclick=async()=>{
+ const shelf=$('cred-shelf').value,label=$('cred-label').value.trim()||('Terminal '+(shelf==='live'?'Live':'Uji/Demo'))
+ if(!confirm('Buat kredensial baru untuk rak '+(shelf==='live'?'Live':'Uji/Demo')+'? Kuncinya hanya tampil sekali.'))return
+ $('cred-result').innerHTML='<p class="muted">Membuat kredensial…</p>'
+ const{data,error}=await sb.functions.invoke('issue-sync-credential',{body:{label,shelf}})
+ if(error||!data?.signing_key){$('cred-result').innerHTML='<p class="muted">Gagal membuat kredensial: '+esc(error?.message||'respons tidak lengkap')+'</p>';return}
+ $('cred-result').innerHTML='<div class="empty"><h2>Kredensial rak '+(shelf==='live'?'Live':'Uji/Demo')+' — tampil sekali</h2>'
+ +'<p class="muted">Salin sekarang dan simpan di tempat aman. Sesudah halaman ini ditutup, kunci tidak bisa ditampilkan lagi — buat kredensial baru bila hilang.</p>'
+ +'<p>ID kredensial<br><code style="word-break:break-all">'+esc(data.id)+'</code></p>'
+ +'<p>Kunci tanda tangan<br><code style="word-break:break-all">'+esc(data.signing_key)+'</code></p>'
+ +'<button id="cred-copy" style="width:auto;padding:10px 18px">Salin ID + Kunci</button></div>'
+ $('cred-copy').onclick=async()=>{try{await navigator.clipboard.writeText(data.id+'\n'+data.signing_key);say('ID + kunci tersalin.')}catch{say('Gagal menyalin — salin manual dari kotak di atas.')}}
+ loadRackStatus()
+}
+const _setView2=window.setView
+window.setView=v=>{_setView2(v);const tr=v==='trading';$('trading-box').hidden=!tr;if(tr){$('manual-box').hidden=true;$('view-empty').hidden=true;loadRackStatus()}}
+document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>setView(b.dataset.view))
+
+setInterval(()=>{if(!$('userbox').hidden&&mode==='asli'){loadSummary();if(curView==='trading')loadRackStatus()}},60000)
 refresh()
 </script></body></html>

@@ -1,0 +1,15 @@
+{
+  "rack": "live",
+  "endpoint": "https://GANTI-PROYEK.supabase.co/functions/v1/sync-summaries",
+  "snapshot_path": "C:\\Users\\GANTI-USER\\AppData\\Roaming\\MetaQuotes\\Terminal\\GANTI-ID-TERMINAL-LIVE\\MQL5\\Files\\snapshot-live.json",
+  "queue_path": "antrean-live.sqlite3",
+  "state_path": "state-live.json",
+  "vault_path": "vault-live.dpapi",
+  "interval_seconds": 60,
+  "ntp_servers": [
+    "pool.ntp.org",
+    "time.google.com",
+    "time.cloudflare.com"
+  ],
+  "production": true
+}
