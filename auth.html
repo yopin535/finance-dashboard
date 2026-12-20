@@ -80,22 +80,39 @@ body.dashboard .card{max-width:none;padding:0}
 
 <div id="trading-box" hidden>
 <div class="rack"><h2>Status Rak Tertaut</h2><div id="rack-status"><p class="muted">Memuat status rak…</p></div></div>
-<div class="rack"><h2>Tautkan Terminal MT5</h2>
-<p class="muted">Satu kredensial untuk satu rak. Yang terkirim hanya ringkasan terpilih: total ekuitas per rak, P/L hari ini, kesehatan EA — tidak pernah posisi detail atau nomor akun. Pembaca di terminal hanya membaca, tidak membuka order.</p>
-<ol style="line-height:1.9;font-size:15px">
-<li><strong>Buat kredensial rak</strong> di bawah ini. Kunci tampil <strong>sekali saja</strong> — salin dan simpan di tempat aman, jangan kirim lewat chat.</li>
-<li><strong>Unduh paketnya:</strong> <a href="./downloads/mt5-link/pembaca/BakasukiSnapshotReader.mq5" download>Pembaca Snapshot (.mq5)</a> · <a href="./downloads/mt5-link/pembaca/bakasuki-snapshot-live.set" download>contoh .set Live</a> · <a href="./downloads/mt5-link/pembaca/bakasuki-snapshot-uji-demo.set" download>contoh .set Uji/Demo</a> · pengirim: <a href="./downloads/mt5-link/pengirim/main.py" download>main.py</a> <a href="./downloads/mt5-link/pengirim/pasang.py" download>pasang.py</a> <a href="./downloads/mt5-link/pengirim/sender.py" download>sender.py</a> <a href="./downloads/mt5-link/pengirim/snapshot_reader.py" download>snapshot_reader.py</a> <a href="./downloads/mt5-link/pengirim/credential_vault.py" download>credential_vault.py</a> <a href="./downloads/mt5-link/pengirim/ntp_client.py" download>ntp_client.py</a> <a href="./downloads/mt5-link/pengirim/transport_https.py" download>transport_https.py</a> <a href="./downloads/mt5-link/pengirim/contoh-config-live.json" download>contoh config Live</a> <a href="./downloads/mt5-link/pengirim/contoh-config-uji-demo.json" download>contoh config Uji</a></li>
-<li><strong>Pasang pembaca di terminal:</strong> salin <code>BakasukiSnapshotReader.mq5</code> ke <code>MQL5\Experts</code> terminalmu, kompilasi di MetaEditor (F7), lalu pasang ke satu chart dengan input <code>InpRack=live</code> untuk akun asli atau <code>InpRack=uji_demo</code> untuk demo. Algo Trading boleh menyala; pembaca tidak berdagang.</li>
-<li><strong>Siapkan pengirim di VPS/PC yang sama:</strong> buat <code>config-live.json</code> dari contohnya — isi <code>endpoint</code> dengan <code>https://dlhvhhcikeoqjqzokkvt.supabase.co/functions/v1/sync-summaries</code> dan <code>snapshot_path</code> menunjuk berkas <code>snapshot-live.json</code> di <code>MQL5\Files</code> terminalmu.</li>
-<li><strong>Simpan kredensial:</strong> jalankan <code>python pasang.py --config config-live.json --simpan-kredensial</code>, tempel ID kredensial + kunci dari langkah 1. Tersimpan terenkripsi DPAPI di mesin itu saja.</li>
-<li><strong>Cek lalu jalankan:</strong> <code>python pasang.py --config config-live.json --cek</code> harus lulus, lalu jadwalkan <code>python main.py --config config-live.json</code> tiap 60 detik (Task Scheduler Windows). Ulangi untuk rak Uji/Demo bila perlu.</li>
-<li><strong>Verifikasi:</strong> dalam ±1 menit status rak di atas berubah Segar dan angkanya tampil di Ringkasan. Lewat 15 menit tanpa kiriman, angka berlabel Basi — bukan nol.</li>
-</ol>
+<div class="rack"><h2>Tautkan Terminal MT5 — 3 langkah</h2>
+<p class="muted">Yang terkirim hanya ringkasan: ekuitas per rak, P/L hari ini, kesehatan EA. Tidak pernah posisi detail atau nomor akun. Pembaca hanya membaca, tidak membuka order.</p>
+<div style="display:grid;gap:14px;margin-top:14px">
+<div style="background:#18181A;border:1px solid #464648;border-radius:16px;padding:18px">
+<h2 style="font-size:18px">1 · Buat kredensial</h2>
+<p class="muted">Pilih rak, beri label, klik tombolnya. Kunci tampil sekali saja — salin dan simpan aman, jangan kirim lewat chat.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
 <div><label>Rak</label><select id="cred-shelf" style="width:100%;box-sizing:border-box;background:#1E1E25;border:1px solid #464648;color:#fff;border-radius:12px;padding:12px;font-size:15px"><option value="live">Live (uang asli)</option><option value="uji">Uji/Demo</option></select></div>
 <div><label>Label</label><input id="cred-label" placeholder="mis. Terminal Live saya" maxlength="60"></div></div>
-<button id="cred-issue" style="width:auto;padding:12px 22px">Buat Kredensial Rak</button>
+<button id="cred-issue" style="width:auto;padding:13px 26px;font-size:16px">Buat Kredensial Rak</button>
 <div id="cred-result"></div>
+</div>
+<div style="background:#18181A;border:1px solid #464648;border-radius:16px;padding:18px">
+<h2 style="font-size:18px">2 · Unduh satu paket</h2>
+<p class="muted">Satu berkas zip berisi pembaca MT5 + pengirim + contoh config + panduan singkat. Ekstrak di VPS/PC yang menjalankan terminalmu.</p>
+<button id="btn-zip" style="width:auto;padding:13px 26px;font-size:16px">⬇ Unduh Paket MT5 (.zip)</button>
+<div id="zip-msg" class="muted" style="margin-top:8px"></div>
+</div>
+<div style="background:#18181A;border:1px solid #464648;border-radius:16px;padding:18px">
+<h2 style="font-size:18px">3 · Jalankan pemasang</h2>
+<p style="font-size:15px;line-height:1.9;margin:8px 0">① Salin <code>BakasukiSnapshotReader.mq5</code> ke <code>MQL5\Experts</code>, kompilasi (F7), pasang ke satu chart.<br>
+② Klik dua kali <code>PASANG.bat</code> di folder hasil ekstrak, ikuti tanyaannya (tempel ID + kunci dari langkah 1).<br>
+③ Tunggu ±1 menit — status rak di atas berubah <strong>Segar</strong> dan angka tampil di Ringkasan.</p>
+</div>
+</div>
+<details style="margin-top:14px"><summary style="cursor:pointer;font-size:14px;color:#B79CFF">Detail teknis (kalau perlu)</summary>
+<div class="muted" style="margin-top:10px;line-height:1.9">
+Input pembaca: <code>InpRack=live</code> akun asli / <code>InpRack=uji_demo</code> demo. Algo Trading boleh menyala; pembaca tidak berdagang.<br>
+Config pengirim: <code>endpoint</code> = <code>https://dlhvhhcikeoqjqzokkvt.supabase.co/functions/v1/sync-summaries</code>, <code>snapshot_path</code> menunjuk <code>snapshot-live.json</code> di <code>MQL5\Files</code> terminalmu.<br>
+Manual tanpa PASANG.bat: <code>python pasang.py --config config-live.json --simpan-kredensial</code> lalu <code>--cek</code>, jadwalkan <code>python main.py --config config-live.json</code> tiap 60 detik (Task Scheduler). Kredensial tersimpan terenkripsi DPAPI di mesin itu saja.<br>
+Lewat 15 menit tanpa kiriman, angka berlabel Basi — bukan nol. Ulangi untuk rak Uji/Demo bila perlu.<br>
+Unduh satuan: <a href="./downloads/mt5-link/pembaca/BakasukiSnapshotReader.mq5" download>pembaca .mq5</a> · <a href="./downloads/mt5-link/pengirim/pasang.py" download>pasang.py</a> · <a href="./downloads/mt5-link/pengirim/main.py" download>main.py</a> · <a href="./downloads/mt5-link/README-MULAI.txt" download>README</a>
+</div></details>
 </div></div>
 <div id="view-empty" class="view-empty" hidden></div>
 </main></div></div>
@@ -241,4 +258,51 @@ document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>setView(b.datase
 
 setInterval(()=>{if(!$('userbox').hidden&&mode==='asli'){loadSummary();if(curView==='trading')loadRackStatus()}},60000)
 refresh()
+
+// --- Paket zip satu klik: ambil berkas dari folder downloads, bungkus jadi zip di browser ---
+const ZIP_FILES=[
+ ['README-MULAI.txt','./downloads/mt5-link/README-MULAI.txt'],
+ ['PASANG.bat','./downloads/mt5-link/PASANG.bat'],
+ ['pembaca/BakasukiSnapshotReader.mq5','./downloads/mt5-link/pembaca/BakasukiSnapshotReader.mq5'],
+ ['pembaca/bakasuki-snapshot-live.set','./downloads/mt5-link/pembaca/bakasuki-snapshot-live.set'],
+ ['pembaca/bakasuki-snapshot-uji-demo.set','./downloads/mt5-link/pembaca/bakasuki-snapshot-uji-demo.set'],
+ ['pengirim/main.py','./downloads/mt5-link/pengirim/main.py'],
+ ['pengirim/pasang.py','./downloads/mt5-link/pengirim/pasang.py'],
+ ['pengirim/sender.py','./downloads/mt5-link/pengirim/sender.py'],
+ ['pengirim/snapshot_reader.py','./downloads/mt5-link/pengirim/snapshot_reader.py'],
+ ['pengirim/credential_vault.py','./downloads/mt5-link/pengirim/credential_vault.py'],
+ ['pengirim/ntp_client.py','./downloads/mt5-link/pengirim/ntp_client.py'],
+ ['pengirim/transport_https.py','./downloads/mt5-link/pengirim/transport_https.py'],
+ ['pengirim/contoh-config-live.json','./downloads/mt5-link/pengirim/contoh-config-live.json'],
+ ['pengirim/contoh-config-uji-demo.json','./downloads/mt5-link/pengirim/contoh-config-uji-demo.json'],
+]
+const CRC_T=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})()
+const crc32=b=>{let c=0xFFFFFFFF;for(const x of b)c=CRC_T[(c^x)&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function makeZip(files){ // files: [{name,data:Uint8Array}], metode store
+  const enc=new TextEncoder(),parts=[],central=[];let off=0
+  const u16=v=>[v&255,(v>>8)&255],u32=v=>[v&255,(v>>8)&255,(v>>16)&255,(v>>24)&255]
+  for(const f of files){
+    const name=enc.encode(f.name),crc=crc32(f.data),size=f.data.length
+    const local=new Uint8Array([0x50,0x4B,3,4,...u16(20),...u16(0x800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(size),...u32(size),...u16(name.length),...u16(0)])
+    parts.push(local,name,f.data)
+    central.push(new Uint8Array([0x50,0x4B,1,2,...u16(20),...u16(20),...u16(0x800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(size),...u32(size),...u16(name.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),name)
+    off+=local.length+name.length+size
+  }
+  const cdSize=central.reduce((a,c)=>a+c.length,0)
+  const end=new Uint8Array([0x50,0x4B,5,6,...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cdSize),...u32(off),...u16(0)])
+  return new Blob([...parts,...central,end],{type:'application/zip'})
+}
+$('btn-zip').onclick=async()=>{
+  const m=$('zip-msg');m.textContent='Menyiapkan paket…'
+  try{
+    const files=[]
+    for(const [name,url] of ZIP_FILES){
+      const r=await fetch(url);if(!r.ok)throw new Error(name+' HTTP '+r.status)
+      files.push({name,data:new Uint8Array(await r.arrayBuffer())})
+    }
+    const a=document.createElement('a');a.href=URL.createObjectURL(makeZip(files));a.download='paket-taut-mt5.zip';a.click()
+    setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+    m.textContent='Paket terunduh: paket-taut-mt5.zip — ekstrak, lalu lanjut langkah 3.'
+  }catch(e){m.textContent='Gagal menyiapkan paket: '+e.message+' — coba lagi, atau unduh satuan di detail teknis.'}
+}
 </script></body></html>
