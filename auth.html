@@ -13,9 +13,13 @@ button{width:100%;margin-top:16px;background:#6E39FF;color:#fff;border:0;border-
 button.ghost{background:#1E1E25}
 #msg{margin-top:16px;font-size:14px;line-height:1.5;white-space:pre-wrap}
 .cf-turnstile{margin-top:16px}
+.rack{background:#1E1E25;border-radius:16px;padding:18px;margin-top:14px;text-align:left}
+.rack h2{font-size:15px;margin:0 0 4px}.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;background:#2A2145;color:#B79CFF;border-radius:999px;padding:2px 10px;font-size:12px;margin-left:8px}
+.row{display:flex;justify-content:space-between;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}
 </style></head><body><div class="card">
 <h1>Finance Dashboard</h1>
-<p class="muted">Daftar atau masuk untuk mencoba fondasi produksi. Pengguna baru mulai kosong berpanduan — belum ada data asli.</p>
+<p class="muted">Daftar atau masuk untuk mencoba fondasi produksi. Masuk untuk melihat ringkasan rakmu. Pengguna baru mulai kosong berpanduan.</p>
 <div id="authbox">
 <label>Email</label><input id="email" type="email" autocomplete="email">
 <label>Kata sandi</label><input id="password" type="password" autocomplete="current-password">
@@ -25,6 +29,7 @@ button.ghost{background:#1E1E25}
 </div>
 <div id="userbox" hidden>
 <p class="muted" id="who"></p>
+<div id="summary"><p class="muted">Memuat ringkasan rak…</p></div>
 <button id="btn-settings">Uji simpan &amp; baca setting profil</button>
 <button id="btn-logout" class="ghost">Keluar</button>
 </div>
@@ -38,7 +43,7 @@ const getCaptcha = () => window.__captchaToken || (window.turnstile ? turnstile.
 const resetCaptcha = () => { window.__captchaToken=null; if(window.turnstile) turnstile.reset() }
 const $ = id => document.getElementById(id)
 const say = t => { $('msg').textContent = t }
-async function refresh(){
+let refresh=async()=>{
   const { data } = await sb.auth.getSession()
   const user = data.session?.user
   $('authbox').hidden = !!user; $('userbox').hidden = !user
@@ -66,5 +71,26 @@ $('btn-settings').onclick = async () => {
   const rd = await sb.from('profile_settings').select('setting_key,setting_value,updated_at').eq('setting_key','uji_coba')
   say(rd.error ? 'Baca setting gagal: '+rd.error.message : 'Setting tersimpan & terbaca milikmu sendiri:\n'+JSON.stringify(rd.data,null,2))
 }
+const fmt=(v,c)=>{const n=Number(v);return n.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+c}
+const health={healthy:'Sehat',degraded:'Terganggu',offline:'Tidak terdengar',unknown:'Tidak diketahui'}
+async function loadSummary(){
+  const {data,error}=await sb.from('sync_summaries_current').select('rak,currency,total_equity,pl_today,pl_date,ea_health_status,data_as_of,is_stale,shelf')
+  const box=$('summary'); if(!box) return
+  if(error){box.innerHTML='<p class="muted">Ringkasan gagal dimuat: '+error.message+'</p>';return}
+  const labels={live:'Rak Live',uji_demo:'Rak Uji/Demo'}
+  box.innerHTML=['live','uji_demo'].map(rak=>{
+    const r=(data||[]).find(x=>x.rak===rak)
+    if(!r) return '<div class="rack"><h2>'+labels[rak]+'</h2><p class="muted">Belum pernah sinkron.</p></div>'
+    const age=Math.max(0,Math.round((Date.now()-Date.parse(r.data_as_of))/1000))
+    const ageText=age<90?age+' dtk lalu':Math.round(age/60)+' mnt lalu'
+    return '<div class="rack"><h2>'+labels[rak]+'<span class="chip">'+(r.is_stale?'Basi':'Segar')+' · '+ageText+'</span></h2>'
+      +'<div class="big">'+fmt(r.total_equity,r.currency)+'</div>'
+      +'<div class="row"><span class="muted">P/L hari ini</span><span>'+(Number(r.pl_today)>=0?'+':'')+fmt(r.pl_today,r.currency)+'</span></div>'
+      +'<div class="row"><span class="muted">Kesehatan EA</span><span>'+(health[r.ea_health_status]||r.ea_health_status)+'</span></div></div>'
+  }).join('')
+}
+const _refresh=refresh
+refresh=async()=>{await _refresh();const {data}=await sb.auth.getSession();if(data.session)loadSummary()}
+setInterval(()=>{if(!$('userbox').hidden)loadSummary()},60000)
 refresh()
 </script></body></html>
