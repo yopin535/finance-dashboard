@@ -24,6 +24,13 @@ button.ghost{background:#1E1E25}
 .rack h2{font-size:15px;margin:0 0 4px}.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
 .chip{display:inline-block;background:#2A2145;color:#B79CFF;border-radius:999px;padding:2px 10px;font-size:12px;margin-left:8px}
 .row{display:flex;justify-content:space-between;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}
+.modebar{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.modebar button{width:auto;margin:0;padding:11px 18px;background:#1E1E25;border:1px solid #464648}
+.modebar button[aria-pressed=true]{background:#6E39FF;border-color:#6E39FF}
+.demo-banner{background:#3A2A12;border:1px solid #B7791F;color:#FFD88A;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;margin-bottom:12px}
+#demo-frame{width:100%;height:78vh;border:1px solid #464648;border-radius:16px;background:#111112}
+.empty{grid-column:1/-1;background:#18181A;border:1px dashed #464648;border-radius:16px;padding:28px;text-align:center}
+.empty button{width:auto;padding:12px 20px}
 </style></head><body><div class="card">
 <div class="topbar"><h1 id="heading">Finance Dashboard</h1><button id="btn-logout" class="ghost" hidden>⎋ Keluar</button></div>
 <p class="muted" id="intro">Masuk untuk melihat ringkasan rakmu. Pengguna baru mulai kosong berpanduan.</p>
@@ -36,6 +43,14 @@ button.ghost{background:#1E1E25}
 </div>
 <div id="userbox" hidden>
 <p class="muted" id="who"></p>
+<div class="modebar" role="group" aria-label="Mode data">
+<button id="btn-mode-asli" aria-pressed="true">● Data Asli</button>
+<button id="btn-mode-demo" aria-pressed="false">▶ Lihat Data Demo</button>
+</div>
+<div id="demo-box" hidden>
+<div class="demo-banner"><strong>MODE DEMO — data simulasi, bukan uang asli.</strong> Angka di bawah contoh untuk melihat tampilan. <button id="btn-back-asli" style="width:auto;margin:8px 0 0;padding:9px 16px">← Kembali ke Data Asli</button></div>
+<iframe id="demo-frame" title="Simulasi dashboard data demo" loading="lazy"></iframe>
+</div>
 <div id="summary"><p class="muted">Memuat ringkasan rak…</p></div>
 </div>
 <div id="msg"></div>
@@ -78,9 +93,10 @@ async function loadSummary(){
   const box=$('summary'); if(!box) return
   if(error){box.innerHTML='<p class="muted">Ringkasan gagal dimuat: '+error.message+'</p>';return}
   const labels={live:'Rak Live',uji_demo:'Rak Uji/Demo'}
+  if(!(data||[]).length){box.innerHTML='<div class="empty"><h2>Dashboard masih kosong</h2><p class="muted">Ini tampilan data aslimu. Belum ada rak tersinkron, jadi belum ada angka yang ditampilkan — bukan nol, memang masih fresh.</p><p class="muted">Mau lihat contoh tampilannya dulu?</p><button onclick="setMode(\'demo\')">▶ Lihat Data Demo</button></div>';return}
   box.innerHTML=['live','uji_demo'].map(rak=>{
     const r=(data||[]).find(x=>x.rak===rak)
-    if(!r) return '<div class="rack"><h2>'+labels[rak]+'</h2><p class="muted">Belum pernah sinkron.</p></div>'
+    if(!r) return '<div class="rack"><h2>'+labels[rak]+'</h2><p class="muted">Masih kosong — belum ada data tersinkron untuk rak ini.</p></div>'
     const age=Math.max(0,Math.round((Date.now()-Date.parse(r.data_as_of))/1000))
     const ageText=age<90?age+' dtk lalu':Math.round(age/60)+' mnt lalu'
     return '<div class="rack"><h2>'+labels[rak]+'<span class="chip">'+(r.is_stale?'Basi':'Segar')+' · '+ageText+'</span></h2>'
@@ -91,6 +107,19 @@ async function loadSummary(){
 }
 const _refresh=refresh
 refresh=async()=>{await _refresh();const {data}=await sb.auth.getSession();if(data.session)loadSummary()}
-setInterval(()=>{if(!$('userbox').hidden)loadSummary()},60000)
+let mode='asli'
+window.setMode=m=>{mode=m;const demo=m==='demo'
+ $('demo-box').hidden=!demo;$('summary').hidden=demo
+ $('btn-mode-asli').setAttribute('aria-pressed',String(!demo))
+ $('btn-mode-demo').setAttribute('aria-pressed',String(demo))
+ $('btn-mode-asli').textContent=demo?'← Data Asli':'● Data Asli'
+ $('btn-mode-demo').textContent=demo?'● Data Demo (simulasi)':'▶ Lihat Data Demo'
+ $('heading').textContent=demo?'Ringkasan — Demo':'Ringkasan'
+ if(demo&&!$('demo-frame').src)$('demo-frame').src='./index.html'
+ if(!demo)loadSummary()}
+$('btn-mode-asli').onclick=()=>setMode('asli')
+$('btn-mode-demo').onclick=()=>setMode('demo')
+$('btn-back-asli').onclick=()=>setMode('asli')
+setInterval(()=>{if(!$('userbox').hidden&&mode==='asli')loadSummary()},60000)
 refresh()
 </script></body></html>
