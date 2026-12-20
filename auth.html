@@ -7,7 +7,7 @@
 [hidden]{display:none!important}
 body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#111112;color:#fff;margin:0;display:flex;justify-content:center;padding:24px}
 .card{background:#18181A;border-radius:20px;padding:32px;max-width:420px;width:100%}
-body.dashboard .card{max-width:920px;background:transparent;padding:8px}
+body.dashboard .card{max-width:none;background:transparent;padding:0}body.dashboard>.card>.topbar{display:none}
 body.dashboard h1{font-size:28px}
 #summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -32,6 +32,20 @@ button.ghost{background:#1E1E25}
 #demo-frame{width:100%;height:78vh;border:1px solid #464648;border-radius:16px;background:#111112}
 .empty{grid-column:1/-1;background:#18181A;border:1px dashed #464648;border-radius:16px;padding:28px;text-align:center}
 .empty button{width:auto;padding:12px 20px}
+
+body.dashboard{padding:0;display:block}
+body.dashboard .card{max-width:none;padding:0}
+.shell{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+.sidebar{background:#18181A;border-right:1px solid #2A2A2E;padding:24px 16px;display:flex;flex-direction:column;gap:4px}
+.brand{font-size:22px;font-weight:700;padding:0 10px}.brand-sub{color:#8C8C8C;font-size:13px;padding:2px 10px 18px}
+.nav-label{color:#8C8C8C;font-size:11px;letter-spacing:.12em;padding:14px 10px 6px}
+.nav-item{display:flex;align-items:center;gap:10px;width:100%;margin:0;padding:12px 10px;background:transparent;border-radius:12px;font-size:15px;font-weight:500;text-align:left;color:#D8D8D8}
+.nav-item:hover{background:#1E1E25}.nav-item.active{background:#6E39FF;color:#fff}
+.nav-item .soon{margin-left:auto;font-size:11px;color:#8C8C8C}.nav-item.active .soon{color:#E4DBFF}
+.main{padding:28px;min-width:0;max-width:1180px;width:100%;box-sizing:border-box;margin:0 auto}
+.view-empty{background:#18181A;border:1px dashed #464648;border-radius:16px;padding:36px;text-align:center;margin-top:14px}
+.view-empty h2{margin:0 0 8px;font-size:20px}
+@media(max-width:760px){.shell{grid-template-columns:1fr}.sidebar{flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid #2A2A2E;padding:14px}.brand-sub,.nav-label{display:none}.nav-item{width:auto;padding:10px 12px;font-size:14px}.nav-item .soon{display:none}.main{padding:18px}}
 </style></head><body><div class="card">
 <div class="topbar"><h1 id="heading">Finance Dashboard</h1><button id="btn-logout" class="ghost" hidden>⎋ Keluar</button></div>
 <p class="muted" id="intro">Masuk untuk melihat ringkasan rakmu. Pengguna baru mulai kosong berpanduan.</p>
@@ -42,8 +56,8 @@ button.ghost{background:#1E1E25}
 <button id="btn-login">Masuk</button>
 <button id="btn-signup" class="ghost">Daftar akun baru</button>
 </div>
-<div id="userbox" hidden>
-<p class="muted" id="who"></p>
+<div id="userbox" hidden><div class="shell"><aside class="sidebar"><div class="brand">Fianz</div><div class="brand-sub">Platform Keuangan</div><div class="nav-label">UTAMA</div><button class="nav-item active" data-view="ringkasan"><span>▦</span>Ringkasan</button><button class="nav-item" data-view="trading"><span>↗</span>Trading<span class="soon">segera</span></button><button class="nav-item" data-view="investasi"><span>◆</span>Investasi<span class="soon">segera</span></button><div class="nav-label">KEUANGAN</div><button class="nav-item" data-view="kas"><span>▭</span>Kas & Bank<span class="soon">segera</span></button><button class="nav-item" data-view="utang"><span>⇄</span>Utang & Piutang<span class="soon">segera</span></button><button class="nav-item" data-view="pemasukan"><span>±</span>Pemasukan & Pengeluaran<span class="soon">segera</span></button><div class="nav-label">LAINNYA</div><button class="nav-item" data-view="target"><span>◎</span>Target<span class="soon">segera</span></button><button class="nav-item" data-view="laporan"><span>▥</span>Laporan<span class="soon">segera</span></button><button class="nav-item" data-view="pengaturan"><span>⚙</span>Pengaturan & Profil<span class="soon">segera</span></button><button id="btn-logout-side" style="margin-top:auto">⎋ Keluar</button></aside><main class="main">
+<div class="topbar"><h1 id="view-title">Ringkasan</h1></div><p class="muted" id="who"></p>
 <div class="modebar" role="group" aria-label="Mode data">
 <button id="btn-mode-asli" aria-pressed="true">● Data Asli</button>
 <button id="btn-mode-demo" aria-pressed="false">▶ Lihat Data Demo</button>
@@ -53,7 +67,8 @@ button.ghost{background:#1E1E25}
 <iframe id="demo-frame" title="Simulasi dashboard data demo" loading="lazy"></iframe>
 </div>
 <div id="summary"><p class="muted">Memuat ringkasan rak…</p></div>
-</div>
+<div id="view-empty" class="view-empty" hidden></div>
+</main></div></div>
 <div id="msg"></div>
 
 </div>
@@ -115,12 +130,30 @@ window.setMode=m=>{mode=m;const demo=m==='demo'
  $('btn-mode-demo').setAttribute('aria-pressed',String(demo))
  $('btn-mode-asli').textContent=demo?'← Data Asli':'● Data Asli'
  $('btn-mode-demo').textContent=demo?'● Data Demo (simulasi)':'▶ Lihat Data Demo'
- $('heading').textContent=demo?'Ringkasan — Demo':'Ringkasan'
+ $('view-title').textContent=demo?'Ringkasan — Demo':'Ringkasan'
  if(demo&&!$('demo-frame').src)$('demo-frame').src='./index.html'
  if(!demo)loadSummary()}
 $('btn-mode-asli').onclick=()=>setMode('asli')
 $('btn-mode-demo').onclick=()=>setMode('demo')
 $('btn-back-asli').onclick=()=>setMode('asli')
+
+const views={trading:['Trading','Posisi dan riwayat trading aslimu akan tampil di sini. Belum tersambung — yang sudah jalan baru ringkasan rak di menu Ringkasan.'],
+investasi:['Investasi','Portofolio investasimu akan tampil di sini. Modul ini masih kosong, belum ada data dummy yang disamarkan jadi asli.'],
+kas:['Kas & Bank','Saldo kas, bank, dan e-wallet akan tampil di sini sesudah kamu menghubungkannya. Saat ini masih kosong.'],
+utang:['Utang & Piutang','Catatan utang dan piutangmu akan tampil di sini. Saat ini masih kosong.'],
+pemasukan:['Pemasukan & Pengeluaran','Arus masuk dan keluar akan tampil di sini. Saat ini masih kosong.'],
+target:['Target','Target tabungan dan tujuan keuanganmu akan tampil di sini. Saat ini masih kosong.'],
+laporan:['Laporan','Laporan berkala akan tampil di sini sesudah ada data yang cukup. Saat ini masih kosong.'],
+pengaturan:['Pengaturan & Profil','Pengaturan akun dan profilmu akan ada di sini. Saat ini yang aktif baru tombol Keluar di menu samping.']}
+window.setView=v=>{document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===v))
+ const ring=v==='ringkasan'
+ document.querySelector('.modebar').hidden=!ring
+ $('demo-box').hidden=!ring||mode!=='demo';$('summary').hidden=!ring||mode==='demo'
+ $('view-empty').hidden=ring
+ if(ring){$('view-title').textContent=mode==='demo'?'Ringkasan — Demo':'Ringkasan';if(mode==='asli')loadSummary()}
+ else{const[t,d]=views[v];$('view-title').textContent=t;$('view-empty').innerHTML='<h2>'+t+' masih kosong</h2><p class="muted">'+d+'</p>'}}
+document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>setView(b.dataset.view))
+$('btn-logout-side').onclick=async()=>{await sb.auth.signOut();say('Sudah keluar.');refresh()}
 setInterval(()=>{if(!$('userbox').hidden&&mode==='asli')loadSummary()},60000)
 refresh()
 </script></body></html>
