@@ -1,0 +1,15 @@
+{
+  "rack": "uji_demo",
+  "endpoint": "https://GANTI-PROYEK.supabase.co/functions/v1/sync-summaries",
+  "snapshot_path": "C:\\Users\\GANTI-USER\\AppData\\Roaming\\MetaQuotes\\Terminal\\GANTI-ID-TERMINAL-UJI-DEMO\\MQL5\\Files\\snapshot-uji-demo.json",
+  "queue_path": "antrean-uji-demo.sqlite3",
+  "state_path": "state-uji-demo.json",
+  "vault_path": "vault-uji-demo.dpapi",
+  "interval_seconds": 60,
+  "ntp_servers": [
+    "pool.ntp.org",
+    "time.google.com",
+    "time.cloudflare.com"
+  ],
+  "production": true
+}
