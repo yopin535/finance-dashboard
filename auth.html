@@ -67,6 +67,16 @@ body.dashboard .card{max-width:none;padding:0}
 <iframe id="demo-frame" title="Simulasi dashboard data demo" loading="lazy"></iframe>
 </div>
 <div id="summary"><p class="muted">Memuat ringkasan rak…</p></div>
+<div id="manual-box" class="rack"><h2>Data Manual</h2><p class="muted">Tambah akun/catatan sendiri — tersimpan di profilmu, hanya kamu yang bisa melihat.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px">
+<div><label>Nama</label><input id="m-name" placeholder="mis. Bank BCA"></div>
+<div><label>Menu</label><select id="m-menu" style="width:100%;box-sizing:border-box;background:#1E1E25;border:1px solid #464648;color:#fff;border-radius:12px;padding:12px;font-size:15px"><option value="kas">Kas & Bank</option><option value="trading">Trading</option><option value="investasi">Investasi</option><option value="utang">Utang & Piutang</option><option value="pemasukan">Pemasukan & Pengeluaran</option><option value="target">Target</option><option value="laporan">Laporan</option></select></div>
+<div><label>Mata uang</label><input id="m-cur" value="IDR" maxlength="4"></div>
+<div><label>Jumlah</label><input id="m-amt" type="number" step="any" placeholder="0"></div>
+<div><label>Catatan (opsional)</label><input id="m-note"></div></div>
+<button id="m-save" style="width:auto;padding:12px 22px">+ Tambah Data</button>
+<button id="m-cancel" class="ghost" style="width:auto;padding:12px 22px" hidden>Batal ubah</button>
+<div id="m-list"></div></div>
 <div id="view-empty" class="view-empty" hidden></div>
 </main></div></div>
 <div id="msg"></div>
@@ -154,6 +164,32 @@ window.setView=v=>{document.querySelectorAll('.nav-item').forEach(b=>b.classList
  else{const[t,d]=views[v];$('view-title').textContent=t;$('view-empty').innerHTML='<h2>'+t+' masih kosong</h2><p class="muted">'+d+'</p>'}}
 document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>setView(b.dataset.view))
 $('btn-logout-side').onclick=async()=>{await sb.auth.signOut();say('Sudah keluar.');refresh()}
+
+let curView='ringkasan',editId=null,manualRows=[]
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+async function loadManual(){const{data,error}=await sb.from('manual_entries').select('*').order('created_at',{ascending:false})
+ if(error){$('m-list').innerHTML='<p class="muted">Data manual gagal dimuat: '+esc(error.message)+'</p>';return}
+ manualRows=data||[];renderManual()}
+function renderManual(){const rows=curView==='ringkasan'?manualRows:manualRows.filter(r=>r.menu===curView)
+ $('m-list').innerHTML=rows.length?rows.map(r=>'<div class="row"><span>'+esc(r.name)+' <span class="chip">'+esc(r.menu)+'</span>'+(r.note?' <span class="muted">'+esc(r.note)+'</span>':'')+'</span><span>'+fmt(r.amount,r.currency)+' <button data-edit="'+r.id+'" style="width:auto;margin:0;padding:6px 12px">Ubah</button> <button data-del="'+r.id+'" class="ghost" style="width:auto;margin:0;padding:6px 12px">Hapus</button></span></div>').join(''):'<p class="muted">Belum ada data manual'+(curView==='ringkasan'?'':' di menu ini')+'.</p>'
+ document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{const r=manualRows.find(x=>x.id===b.dataset.edit);editId=r.id;$('m-name').value=r.name;$('m-menu').value=r.menu;$('m-cur').value=r.currency;$('m-amt').value=r.amount;$('m-note').value=r.note||'';$('m-save').textContent='Simpan Perubahan';$('m-cancel').hidden=false})
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('Hapus data ini?'))return;const{error}=await sb.from('manual_entries').delete().eq('id',b.dataset.del);say(error?'Gagal hapus: '+error.message:'Data manual dihapus.');loadManual()})}
+$('m-cancel').onclick=()=>{editId=null;$('m-save').textContent='+ Tambah Data';$('m-cancel').hidden=true;$('m-name').value=$('m-amt').value=$('m-note').value=''}
+$('m-save').onclick=async()=>{const payload={name:$('m-name').value.trim(),menu:$('m-menu').value,currency:($('m-cur').value.trim().toUpperCase()||'IDR'),amount:Number($('m-amt').value),note:$('m-note').value.trim()||null}
+ if(!payload.name||isNaN(payload.amount))return say('Isi nama dan jumlah dulu.')
+ const{data:sess}=await sb.auth.getSession();payload.owner_profile_id=sess.session.user.id
+ const q=editId?sb.from('manual_entries').update(payload).eq('id',editId):sb.from('manual_entries').insert(payload)
+ const{error}=await q;say(error?'Gagal simpan: '+error.message:(editId?'Data manual diubah.':'Data manual ditambahkan.'))
+ if(!error){$('m-cancel').onclick();loadManual()}}
+const _setView=window.setView
+window.setView=v=>{curView=v;_setView(v);$('manual-box').hidden=(v==='pengaturan')||mode==='demo'
+ if(v!=='ringkasan'&&v!=='pengaturan')$('m-menu').value=v
+ $('view-empty').hidden=true;renderManual()}
+document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>setView(b.dataset.view))
+const _setMode=window.setMode
+window.setMode=m=>{_setMode(m);$('manual-box').hidden=m==='demo';if(m==='asli')loadManual()}
+$('btn-mode-asli').onclick=()=>setMode('asli');$('btn-mode-demo').onclick=()=>setMode('demo');$('btn-back-asli').onclick=()=>setMode('asli')
+const _r=refresh;refresh=async()=>{await _r();const{data}=await sb.auth.getSession();if(data.session)loadManual()}
 setInterval(()=>{if(!$('userbox').hidden&&mode==='asli')loadSummary()},60000)
 refresh()
 </script></body></html>
