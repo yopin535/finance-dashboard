@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "rack": "live",
+  "currency": "USC",
+  "total_equity": "508000.00",
+  "pl_today": "2552.00",
+  "pl_date": "2026-12-19",
+  "ea_health_status": "healthy",
+  "ea_last_heartbeat_at": "2026-12-19T00:00:00Z",
+  "source_ts": "2026-12-19T00:00:00Z"
+}

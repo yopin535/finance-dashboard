@@ -1,0 +1,23 @@
+# Contoh unit systemd (Linux). Sesuaikan User dan jalur.
+# Akun layanan hak paling kecil, tanpa shell login.
+[Unit]
+Description=Bakasuki pengirim ringkasan rak live
+After=network-online.target time-sync.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=bakasuki-pengirim
+WorkingDirectory=/opt/bakasuki-pengirim
+ExecStart=/usr/bin/python3 /opt/bakasuki-pengirim/pengirim/main.py --config /opt/bakasuki-pengirim/config-live.json
+Restart=on-failure
+RestartSec=60
+# Berhenti total (kode 2) tidak di-restart membabi buta:
+RestartPreventExitStatus=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/bakasuki-pengirim
+
+[Install]
+WantedBy=multi-user.target
